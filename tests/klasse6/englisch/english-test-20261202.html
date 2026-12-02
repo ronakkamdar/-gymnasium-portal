@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Vocabulary & Grammar Test - Unit 1: Station 2 & 3</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 16px 12px 60px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .header-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            border-left: 6px solid var(--primary);
+        }
+
+        .header-card h1 {
+            font-size: 1.45rem;
+            color: #1e3a8a;
+            margin-bottom: 4px;
+        }
+
+        .header-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .student-inputs {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .student-inputs input {
+            flex: 1;
+            min-width: 180px;
+            min-height: 48px;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .section-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #1e293b;
+        }
+
+        .badge {
+            background: #eff6ff;
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .task-hint {
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 20px;
+        }
+
+        @media (max-width: 680px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .row-item {
+            display: flex;
+            flex-direction: column;
+            padding: 8px 0;
+            border-bottom: 1px dotted #e2e8f0;
+            gap: 6px;
+        }
+
+        .row-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .row-item:last-child {
+            border-bottom: none;
+        }
+
+        .row-label {
+            font-weight: 500;
+            font-size: 0.96rem;
+            flex: 1;
+        }
+
+        .text-input {
+            width: 195px;
+            max-width: 52%;
+            min-height: 48px;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .text-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .mc-block {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .mc-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .mc-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.98rem;
+        }
+
+        .mc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+        }
+
+        .touch-btn {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .touch-btn input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px 10px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: #ffffff;
+            font-weight: 600;
+            font-size: 0.94rem;
+            min-height: 52px;
+            transition: all 0.15s;
+        }
+
+        .touch-btn input:checked + .box {
+            border-color: var(--primary);
+            background: #eff6ff;
+            color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-panel {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 52px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-reset {
+            background-color: #e2e8f0;
+            color: #334155;
+            max-width: 150px;
+        }
+
+        #scoreboard {
+            display: none;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-headline {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .is-correct {
+            border-color: var(--success) !important;
+            background-color: var(--success-bg) !important;
+            color: var(--success) !important;
+            font-weight: 700;
+        }
+
+        .is-wrong {
+            border-color: var(--danger) !important;
+            background-color: var(--danger-bg) !important;
+            color: var(--danger) !important;
+        }
+
+        .feedback-hint {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--danger);
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-card">
+        <h1>English Vocabulary &amp; Usage Test</h1>
+        <p>Unit 1: Station 2 &amp; Station 3 &bull; Environment, Media, American vs. British English &amp; Everyday Phrases</p>
+        <div class="student-inputs">
+            <input type="text" placeholder="Student Name / Name des Schülers" id="student_name">
+            <input type="text" placeholder="Class / Klasse" id="student_class" style="max-width: 150px;">
+        </div>
+    </div>
+
+    <!-- Score Board -->
+    <div id="scoreboard">
+        <div class="score-headline" id="score-text"></div>
+        <div id="score-msg" style="font-size: 0.95rem;"></div>
+    </div>
+
+    <!-- PART 1: Core Vocabulary (German -> English) -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Part 1: Key Vocabulary (Deutsch &rarr; English)</span>
+            <span class="badge">10 Points</span>
+        </div>
+        <p class="task-hint">Translate the German words into English based on your Unit 1 vocabulary list.</p>
+
+        <div class="grid-layout">
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">1. Ausstattung; Ausrüstung:</span>
+                    <input type="text" class="text-input" id="v1" data-answer="equipment" placeholder="English...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">2. wiederverwendbar; Mehrweg-:</span>
+                    <input type="text" class="text-input" id="v2" data-answer="reusable" placeholder="English...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">3. Publikum:</span>
+                    <input type="text" class="text-input" id="v3" data-answer="audience" placeholder="English...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">4. selbstsicher; selbstbewusst:</span>
+                    <input type="text" class="text-input" id="v4" data-answer="confident" placeholder="English...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">5. Aufführung; Vorstellung:</span>
+                    <input type="text" class="text-input" id="v5" data-answer="performance" placeholder="English...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">6. schlau; klug; intelligent (2 options):</span>
+                    <input type="text" class="text-input" id="v6" data-answer="clever|smart" placeholder="English...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">7. verwirrt; wirr; konfus:</span>
+                    <input type="text" class="text-input" id="v7" data-answer="confused" placeholder="English...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">8. Suchmaschine:</span>
+                    <input type="text" class="text-input" id="v8" data-answer="search engine" placeholder="English...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">9. genießen; sich freuen an:</span>
+                    <input type="text" class="text-input" id="v9" data-answer="to enjoy|enjoy" placeholder="English...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">10. ohne (Gegenteil von <em>with</em>):</span>
+                    <input type="text" class="text-input" id="v10" data-answer="without" placeholder="English...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PART 2: American English (AE) vs. British English (BE) -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Part 2: American English (AE) &amp; British English (BE)</span>
+            <span class="badge">6 Points</span>
+        </div>
+        <p class="task-hint">Write the matching American English (AE) word from your textbook pages.</p>
+
+        <div class="grid-layout">
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">1. BE <em>autumn</em> (Herbst) &rarr; AE:</span>
+                    <input type="text" class="text-input" id="ae1" data-answer="fall" placeholder="AE word...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">2. BE <em>sweets</em> (Süßigkeiten) &rarr; AE:</span>
+                    <input type="text" class="text-input" id="ae2" data-answer="candy" placeholder="AE word...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">3. BE <em>biscuit</em> (Keks) &rarr; AE:</span>
+                    <input type="text" class="text-input" id="ae3" data-answer="cookie" placeholder="AE word...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">4. BE <em>trousers</em> (Hose) &rarr; AE:</span>
+                    <input type="text" class="text-input" id="ae4" data-answer="pants" placeholder="AE word...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">5. BE <em>chips</em> (Pommes frites) &rarr; AE:</span>
+                    <input type="text" class="text-input" id="ae5" data-answer="french fries|fries" placeholder="AE word...">
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label">6. BE <em>colour</em> (Farbe) &rarr; AE:</span>
+                    <input type="text" class="text-input" id="ae6" data-answer="color" placeholder="AE word...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PART 3: Phrases & Grammar in Context (Multiple Choice) -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Part 3: Phrases &amp; Grammar in Context</span>
+            <span class="badge">8 Points</span>
+        </div>
+        <p class="task-hint">Tap the correct option to complete each textbook sentence or expression.</p>
+
+        <div class="mc-block">
+            <p class="mc-question">1. Her birthday party was for ________ her friends ________ her family.</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="m1" value="both_and" data-correct="true">
+                    <div class="box">both ... and</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m1" value="either_or">
+                    <div class="box">either ... or</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m1" value="without_and">
+                    <div class="box">without ... and</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">2. Oh no, the fridge doesn't ________! What can we do with the food?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="m2" value="waste">
+                    <div class="box">waste</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m2" value="work" data-correct="true">
+                    <div class="box">work</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m2" value="enter">
+                    <div class="box">enter</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">3. Don't eat ________ lessons. Have your snacks before or after.</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="m3" value="during" data-correct="true">
+                    <div class="box">during</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m3" value="anyway">
+                    <div class="box">anyway</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m3" value="else">
+                    <div class="box">else</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">4. My big sister ________ tourists ________ our town.</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="m4" value="looks_up">
+                    <div class="box">looks ... up</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m4" value="shows_around" data-correct="true">
+                    <div class="box">shows ... around</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m4" value="puts_into">
+                    <div class="box">puts ... into</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">5. Are you ________ history? &ndash; Only football history!</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="m5" value="interested_in" data-correct="true">
+                    <div class="box">interested in</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m5" value="confident_about">
+                    <div class="box">confident about</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m5" value="awkward_with">
+                    <div class="box">awkward with</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">6. We've got everything on Mum's list now. I don't think we need anything ________.</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="m6" value="still">
+                    <div class="box">still</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m6" value="else" data-correct="true">
+                    <div class="box">else</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m6" value="close">
+                    <div class="box">close</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">7. In America, Ty is in the 7th ________, and in England he's in Year 8.</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="m7" value="grade" data-correct="true">
+                    <div class="box">grade</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m7" value="shot">
+                    <div class="box">shot</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m7" value="fair">
+                    <div class="box">fair</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">8. If you don't know a word, you can ________ it ________ in a dictionary or online.</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="m8" value="look_up" data-correct="true">
+                    <div class="box">look ... up</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m8" value="waste_away">
+                    <div class="box">waste ... away</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="m8" value="transport_in">
+                    <div class="box">transport ... in</div>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="btn-panel">
+        <button class="btn btn-submit" onclick="evaluateTest()">Test auswerten / Check Answers</button>
+        <button class="btn btn-reset" onclick="resetTest()">Zurücksetzen / Reset</button>
+    </div>
+</div>
+
+<script>
+    function cleanInput(str) {
+        return (str || '')
+            .trim()
+            .toLowerCase()
+            .replace(/[’']/g, "'")
+            .replace(/ä/g, 'ae')
+            .replace(/ö/g, 'oe')
+            .replace(/ü/g, 'ue')
+            .replace(/ß/g, 'ss')
+            .replace(/\s+/g, ' ')
+            .replace(/[.,!?;:]/g, '');
+    }
+
+    function evaluateTest() {
+        let score = 0;
+        const total = 24;
+
+        // Clear previous hints
+        document.querySelectorAll('.feedback-hint').forEach(e => e.remove());
+
+        // 1. Text Inputs (Parts 1 & 2)
+        const inputs = document.querySelectorAll('.text-input');
+        inputs.forEach(input => {
+            const rawAllowed = input.getAttribute('data-answer');
+            if (!rawAllowed) return;
+
+            const allowed = rawAllowed.split('|').map(ans => cleanInput(ans));
+            const userVal = cleanInput(input.value);
+
+            input.classList.remove('is-correct', 'is-wrong');
+
+            if (userVal.length > 0 && allowed.includes(userVal)) {
+                score++;
+                input.classList.add('is-correct');
+            } else {
+                input.classList.add('is-wrong');
+                const fb = document.createElement('div');
+                fb.className = 'feedback-hint';
+                fb.innerText = 'Expected: ' + rawAllowed.split('|')[0];
+                input.closest('.row-item').appendChild(fb);
+            }
+        });
+
+        // 2. Multiple Choice (Part 3)
+        const groups = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'];
+        groups.forEach(grp => {
+            const allRadios = document.querySelectorAll(`input[name="${grp}"]`);
+            const checked = document.querySelector(`input[name="${grp}"]:checked`);
+
+            allRadios.forEach(r => {
+                r.nextElementSibling.classList.remove('is-correct', 'is-wrong');
+            });
+
+            if (checked) {
+                if (checked.getAttribute('data-correct') === 'true') {
+                    score++;
+                    checked.nextElementSibling.classList.add('is-correct');
+                } else {
+                    checked.nextElementSibling.classList.add('is-wrong');
+                    allRadios.forEach(r => {
+                        if (r.getAttribute('data-correct') === 'true') {
+                            r.nextElementSibling.classList.add('is-correct');
+                        }
+                    });
+                }
+            } else {
+                allRadios.forEach(r => {
+                    if (r.getAttribute('data-correct') === 'true') {
+                        r.nextElementSibling.classList.add('is-correct');
+                    }
+                });
+            }
+        });
+
+        // 3. Update Scoreboard
+        const board = document.getElementById('scoreboard');
+        const scoreText = document.getElementById('score-text');
+        const scoreMsg = document.getElementById('score-msg');
+        const pct = Math.round((score / total) * 100);
+
+        board.style.display = 'block';
+
+        if (pct >= 85) {
+            board.style.backgroundColor = 'var(--success-bg)';
+            board.style.color = '#14532d';
+            board.style.border = '2px solid #86efac';
+            scoreText.innerText = `Excellent! ${score} / ${total} Points (${pct}%)`;
+            scoreMsg.innerText = 'Great job! You have mastered the Unit 1 vocabulary and AE/BE differences.';
+        } else if (pct >= 55) {
+            board.style.backgroundColor = '#fef9c3';
+            board.style.color = '#713f12';
+            board.style.border = '2px solid #fde047';
+            scoreText.innerText = `Good effort! ${score} / ${total} Points (${pct}%)`;
+            scoreMsg.innerText = 'Well done! Review the red highlighted items and try again.';
+        } else {
+            board.style.backgroundColor = 'var(--danger-bg)';
+            board.style.color = '#7f1d1d';
+            board.style.border = '2px solid #fca5a5';
+            scoreText.innerText = `Keep Practicing: ${score} / ${total} Points (${pct}%)`;
+            scoreMsg.innerText = 'Review Station 2 and Station 3 in your textbook and re-take the test.';
+        }
+
+        board.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetTest() {
+        document.querySelectorAll('.text-input').forEach(i => {
+            i.value = '';
+            i.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.checked = false;
+            r.nextElementSibling.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.feedback-hint').forEach(e => e.remove());
+        document.getElementById('scoreboard').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
