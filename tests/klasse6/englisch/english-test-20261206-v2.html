@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Unit 2 Focused Test – p. 43, 45, 46, 58 & 59</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 16px 12px 64px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        .header-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            border-left: 6px solid var(--primary);
+        }
+
+        .header-card h1 {
+            font-size: 1.45rem;
+            color: #1e3a8a;
+            margin-bottom: 4px;
+        }
+
+        .header-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .student-inputs {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .student-inputs input {
+            flex: 1;
+            min-width: 180px;
+            min-height: 48px;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .section-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #1e293b;
+        }
+
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #bfdbfe;
+            white-space: nowrap;
+        }
+
+        .task-hint {
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .word-bank {
+            background: #f1f5f9;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .word-pill {
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #1e293b;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-bottom: 8px;
+        }
+
+        table.adj-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 500px;
+        }
+
+        table.adj-table th {
+            background: #f1f5f9;
+            text-align: left;
+            padding: 12px;
+            font-size: 0.92rem;
+            color: #334155;
+            border-bottom: 2px solid #cbd5e1;
+        }
+
+        table.adj-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+
+        .text-input, select.select-input {
+            width: 100%;
+            max-width: 240px;
+            min-height: 48px;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            outline: none;
+            background: #ffffff;
+            transition: all 0.2s;
+        }
+
+        .inline-input {
+            display: inline-block;
+            width: 195px;
+            min-height: 46px;
+            padding: 8px 10px;
+            margin: 3px 4px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            outline: none;
+            vertical-align: middle;
+            background: #ffffff;
+            transition: all 0.2s;
+        }
+
+        .text-input:focus, .inline-input:focus, select.select-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .story-box {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            line-height: 2.3;
+            font-size: 0.98rem;
+        }
+
+        .row-item {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 0;
+            border-bottom: 1px dotted #e2e8f0;
+            gap: 6px;
+        }
+
+        .row-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .row-item:last-child {
+            border-bottom: none;
+        }
+
+        .row-label {
+            font-weight: 500;
+            font-size: 0.96rem;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .mc-block {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .mc-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .mc-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.98rem;
+        }
+
+        .mc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .touch-btn {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .touch-btn input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: #ffffff;
+            font-weight: 600;
+            font-size: 0.93rem;
+            min-height: 52px;
+            transition: all 0.15s;
+        }
+
+        .touch-btn input:checked + .box {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: #1e3a8a;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-panel {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 52px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-reset {
+            background-color: #e2e8f0;
+            color: #334155;
+            max-width: 150px;
+        }
+
+        #scoreboard {
+            display: none;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-headline {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .is-correct {
+            border-color: var(--success) !important;
+            background-color: var(--success-bg) !important;
+            color: var(--success) !important;
+            font-weight: 700;
+        }
+
+        .is-wrong {
+            border-color: var(--danger) !important;
+            background-color: var(--danger-bg) !important;
+            color: var(--danger) !important;
+        }
+
+        .feedback-hint {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--danger);
+            display: inline-block;
+            margin-left: 6px;
+        }
+
+        .block-hint {
+            display: block;
+            text-align: right;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-card">
+        <h1>English Unit 2 Test &ndash; Study Checklist Focus</h1>
+        <p>Targeted Practice: p. 43 (Ex. 6) &bull; p. 45 (Ex. 2, 3) &bull; p. 46 (Ex. 4, 5) &bull; p. 58 (Ex. 1, 2) &bull; p. 59 (Ex. 6)</p>
+        <div class="student-inputs">
+            <input type="text" placeholder="Student Name / Name des Schülers" id="student_name">
+            <input type="text" placeholder="Class / Klasse (e.g. 6B)" id="student_class" style="max-width: 150px;">
+        </div>
+    </div>
+
+    <!-- Score Board -->
+    <div id="scoreboard">
+        <div class="score-headline" id="score-text"></div>
+        <div id="score-msg" style="font-size: 0.95rem;"></div>
+    </div>
+
+    <!-- PART 1: p. 43, ex. 6 – Questions and short answers with going to -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">1. Questions &amp; Answers with <em>going to</em> (p. 43, Ex. 6)</span>
+            <span class="badge">5 Points</span>
+        </div>
+        <p class="task-hint">Complete the <em>going to</em> questions and short answers using the prompts from page 43, exercise 6.</p>
+
+        <div class="row-item">
+            <div class="row-top">
+                <span class="row-label">1. Question: ________ you ________ ________ do anything special this weekend?</span>
+                <input type="text" class="text-input" id="p43_1" data-answer="are you going to|are / going to" placeholder="Are ... going to">
+            </div>
+        </div>
+        <div class="row-item">
+            <div class="row-top">
+                <span class="row-label">2. Short answer (+): Yes, I ________. I'm going to meet my friends.</span>
+                <input type="text" class="text-input" id="p43_2" data-answer="am" placeholder="am / is / are">
+            </div>
+        </div>
+        <div class="row-item">
+            <div class="row-top">
+                <span class="row-label">3. Question (picture): ________ the woman in the green jacket ________ ________ buy a sandwich?</span>
+                <input type="text" class="text-input" id="p43_3" data-answer="is going to|is / going to" placeholder="Is ... going to">
+            </div>
+        </div>
+        <div class="row-item">
+            <div class="row-top">
+                <span class="row-label">4. Short answer (-): No, she ________. She's going to buy ice cream.</span>
+                <input type="text" class="text-input" id="p43_4" data-answer="isn't|is not" placeholder="isn't / aren't">
+            </div>
+        </div>
+        <div class="row-item">
+            <div class="row-top">
+                <span class="row-label">5. Question: What ________ you ________ ________ do after school?</span>
+                <input type="text" class="text-input" id="p43_5" data-answer="are going to|are / going to" placeholder="are ... going to">
+            </div>
+        </div>
+    </div>
+
+    <!-- PART 2: p. 45, ex. 2 – Comparative & Superlative Grid -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">2. Comparative &amp; Superlative Forms (p. 45, Ex. 2)</span>
+            <span class="badge">9 Points</span>
+        </div>
+        <p class="task-hint">Complete the table with all missing adjective forms from page 45, exercise 2a &amp; 2b (include <em>the</em> for superlatives).</p>
+
+        <div class="table-wrap">
+            <table class="adj-table">
+                <thead>
+                    <tr>
+                        <th>Adjective</th>
+                        <th>Comparative Form</th>
+                        <th>Superlative Form</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>high</strong></td>
+                        <td><input type="text" class="text-input" id="adj1" data-answer="higher" placeholder="comparative..."></td>
+                        <td>the highest</td>
+                    </tr>
+                    <tr>
+                        <td><strong>cool</strong></td>
+                        <td><input type="text" class="text-input" id="adj2" data-answer="cooler" placeholder="comparative..."></td>
+                        <td>the coolest</td>
+                    </tr>
+                    <tr>
+                        <td><strong>tight</strong></td>
+                        <td><input type="text" class="text-input" id="adj3" data-answer="tighter" placeholder="comparative..."></td>
+                        <td>the tightest</td>
+                    </tr>
+                    <tr>
+                        <td><strong>fantastic</strong></td>
+                        <td>more fantastic</td>
+                        <td><input type="text" class="text-input" id="adj4" data-answer="the most fantastic|most fantastic" placeholder="superlative..."></td>
+                    </tr>
+                    <tr>
+                        <td><strong>beautiful</strong></td>
+                        <td>more beautiful</td>
+                        <td><input type="text" class="text-input" id="adj5" data-answer="the most beautiful|most beautiful" placeholder="superlative..."></td>
+                    </tr>
+                    <tr>
+                        <td><strong>relaxing</strong></td>
+                        <td><input type="text" class="text-input" id="adj6" data-answer="more relaxing" placeholder="comparative..."></td>
+                        <td>the most relaxing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>expensive</strong></td>
+                        <td>more expensive</td>
+                        <td><input type="text" class="text-input" id="adj7" data-answer="the most expensive|most expensive" placeholder="superlative..."></td>
+                    </tr>
+                    <tr>
+                        <td><strong>bad</strong> <em>(irregular)</em></td>
+                        <td>worse</td>
+                        <td><input type="text" class="text-input" id="adj8" data-answer="the worst|worst" placeholder="superlative..."></td>
+                    </tr>
+                    <tr>
+                        <td><strong>good</strong> <em>(irregular)</em></td>
+                        <td><input type="text" class="text-input" id="adj9" data-answer="better" placeholder="comparative..."></td>
+                        <td>the best</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PART 3: p. 45, ex. 3 – What's better: London or Greenwich? -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">3. What's better: London or Greenwich? (p. 45, Ex. 3)</span>
+            <span class="badge">8 Points</span>
+        </div>
+        <p class="task-hint">Complete the dialogue with the correct <strong>comparative</strong> or <strong>superlative</strong> form (include <em>the</em> where needed).</p>
+
+        <div class="story-box">
+            "The centre of London is <strong>(1)</strong> <input type="text" class="inline-input" id="p45_1" data-answer="the most interesting|most interesting" placeholder="interesting"> place for me.
+            Greenwich is much <strong>(2)</strong> <input type="text" class="inline-input" id="p45_2" data-answer="more boring" placeholder="boring"> than central London!" Sophie told her sister.
+            "Well, Greenwich is <strong>(3)</strong> <input type="text" class="inline-input" id="p45_3" data-answer="smaller" placeholder="small"> than central London, yes," Lily answered.
+            "But that doesn't mean central London is <strong>(4)</strong> <input type="text" class="inline-input" id="p45_4" data-answer="nicer" placeholder="nice"> than Greenwich.
+            And my friends are in Greenwich, that's <strong>(5)</strong> <input type="text" class="inline-input" id="p45_5" data-answer="the best|best" placeholder="good"> thing about it."
+            Sophie didn't like that. "Oh, so Mum and I aren't <strong>(6)</strong> <input type="text" class="inline-input" id="p45_6" data-answer="more important" placeholder="important"> than your friends? Thanks a lot!" she said.
+            She was angry. "I didn't say that, Sophie! You and Mum are <strong>(7)</strong> <input type="text" class="inline-input" id="p45_7" data-answer="the most important|most important" placeholder="important"> people for me, of course.
+            But Ruby, Ryan and Karam are <strong>(8)</strong> <input type="text" class="inline-input" id="p45_8" data-answer="the most wonderful|most wonderful" placeholder="wonderful"> friends. They were so good to me when I was new in Greenwich. Remember?"
+        </div>
+    </div>
+
+    <!-- PART 4: p. 46, ex. 4 & 5 – Comparing Sights & London's Superlatives -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">4. Comparing London Sights &amp; Superlatives (p. 46, Ex. 4 &amp; 5)</span>
+            <span class="badge">9 Points</span>
+        </div>
+        <p class="task-hint"><strong>Part A (p. 46, Ex. 4):</strong> Choose the right comparison structure (<em>as ... as</em>, <em>less ... than</em>, <em>more ... than</em>).</p>
+
+        <div class="mc-block">
+            <p class="mc-question">1. "I think Neal's Yard is ________ interesting ________ Covent Garden." (gleich interessant)</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="p46_c1" value="as_as" data-correct="true">
+                    <div class="box">as ... as</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="p46_c1" value="more_than">
+                    <div class="box">more ... than</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="p46_c1" value="less_as">
+                    <div class="box">less ... as</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">2. "No, for me Neal's Yard is ________ interesting ________ Covent Garden!" (weniger interessant als)</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="p46_c2" value="less_than" data-correct="true">
+                    <div class="box">less ... than</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="p46_c2" value="as_than">
+                    <div class="box">as ... than</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="p46_c2" value="least_than">
+                    <div class="box">least ... than</div>
+                </label>
+            </div>
+        </div>
+
+        <p class="task-hint" style="margin-top: 20px;"><strong>Part B (p. 46, Ex. 5):</strong> Complete London's superlatives using the adjectives: <em>famous, busy, small, expensive, short, popular, old</em>.</p>
+
+        <div class="row-item">
+            <div class="row-top">
+                <span class="row-label">3. The ______________ statue in London is of two mice and some cheese (only 4.3 cm tall).</span>
+                <input type="text" class="text-input" id="sup1" data-answer="smallest|the smallest" placeholder="small...">
+            </div>
+        </div>
+        <div class="row-item">
+            <div class="row-top">
+                <span class="row-label">4. London has the ______________ underground train system in the world (opened in 1863).</span>
+                <input type="text" class="text-input" id="sup2" data-answer="oldest|the oldest" placeholder="old...">
+            </div>
+        </div>
+        <div class="row-item">
+            <div class="row-top">
+                <span class="row-label">5. The ______________ street name in London is 'Hide'!</span>
+                <input type="text" class="text-input" id="sup3" data-answer="shortest|the shortest" placeholder="short...">
+            </div>
+        </div>
+        <div class="row-item">
+            <div class="row-top">
+                <span class="row-label">6. Over 600,000 people use Waterloo Station every day. It's the ______________ station in London.</span>
+                <input type="text" class="text-input" id="sup4" data-answer="busiest|the busiest" placeholder="busy...">
+            </div>
+        </div>
+        <div class="row-item">
+            <div class="row-top">
+                <span class="row-label">7. The British Museum is the ______________ place to visit in London (over 6 million visitors).</span>
+                <input type="text" class="text-input" id="sup5" data-answer="most popular|the most popular" placeholder="popular...">
+            </div>
+        </div>
+        <div class="row-item">
+            <div class="row-top">
+                <span class="row-label">8. Kensington Palace Gardens is the street with the ______________ homes in London.</span>
+                <input type="text" class="text-input" id="sup6" data-answer="most expensive|the most expensive" placeholder="expensive...">
+            </div>
+        </div>
+        <div class="row-item">
+            <div class="row-top">
+                <span class="row-label">9. The ______________ detective in the world, Sherlock Holmes, wasn't a real person.</span>
+                <input type="text" class="text-input" id="sup7" data-answer="most famous|the most famous" placeholder="famous...">
+            </div>
+        </div>
+    </div>
+
+    <!-- PART 5: p. 58, ex. 1 & 2 – Check-out: Future Plans & Dialogue Comparisons -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">5. Check-out: Future Plans &amp; Dialogue Comparisons (p. 58, Ex. 1 &amp; 2)</span>
+            <span class="badge">15 Points</span>
+        </div>
+        <p class="task-hint"><strong>Part A (p. 58, Ex. 1a):</strong> Complete the sentences with <strong>going to</strong> and the right verb (<em>be, go, look at, show, not listen to, tell, not feed</em>).</p>
+
+        <div class="story-box" style="margin-bottom: 18px;">
+            On their Saturday and Sunday in London, Ryan
+            <strong>(1)</strong> <input type="text" class="inline-input" id="gt1" data-answer="is going to tell|'s going to tell" placeholder="1...">
+            Ty about the history of the city and he
+            <strong>(2)</strong> <input type="text" class="inline-input" id="gt2" data-answer="is going to show|'s going to show" placeholder="2...">
+            him interesting places. But Ruby and Karam
+            <strong>(3)</strong> <input type="text" class="inline-input" id="gt3" data-answer="are not going to listen to|aren't going to listen to|'re not going to listen to" placeholder="3...">
+            Ryan because he always talks too much about history, he never stops! Mrs Kwan isn't feeling good at the moment, so Sunday
+            <strong>(4)</strong> <input type="text" class="inline-input" id="gt4" data-answer="is going to be|'s going to be" placeholder="4...">
+            a wheelchair day for her. She and the girls
+            <strong>(5)</strong> <input type="text" class="inline-input" id="gt5" data-answer="are going to go|'re going to go" placeholder="5...">
+            to places where there is easy wheelchair access. Mr Eaton
+            <strong>(6)</strong> <input type="text" class="inline-input" id="gt6" data-answer="is going to look at|'s going to look at" placeholder="6...">
+            the Crown Jewels at the Tower with Ryan and Ruby, but he
+            <strong>(7)</strong> <input type="text" class="inline-input" id="gt7" data-answer="is not going to feed|isn't going to feed|'s not going to feed" placeholder="7...">
+            the ravens. Sorry, Mr Eaton, that isn't allowed!
+        </div>
+
+        <p class="task-hint"><strong>Part B (p. 58, Ex. 2):</strong> Complete Ty and Lily's dialogue with <strong>comparative</strong> and <strong>superlative</strong> forms of the adjectives.</p>
+
+        <div class="story-box">
+            <strong>Ty:</strong> Everyone thinks you get <strong>(8)</strong> <input type="text" class="inline-input" id="p58_1" data-answer="the best|best" placeholder="good"> view from the London Eye, but it's expensive. Walking down Millennium Bridge was <strong>(9)</strong> <input type="text" class="inline-input" id="p58_2" data-answer="better" placeholder="good"> than the Eye because it was free! OK, the Eye is much <strong>(10)</strong> <input type="text" class="inline-input" id="p58_3" data-answer="higher" placeholder="high"> than the bridge, but bridges are <strong>(11)</strong> <input type="text" class="inline-input" id="p58_4" data-answer="the cheapest|cheapest" placeholder="cheap"> way to see the city.<br>
+            <strong>Lily:</strong> Ty, before we met you at City Hall, we saw <strong>(12)</strong> <input type="text" class="inline-input" id="p58_5" data-answer="the most wonderful|most wonderful" placeholder="wonderful"> street artist! He was so much better than any other street artist. Really, he was even <strong>(13)</strong> <input type="text" class="inline-input" id="p58_6" data-answer="better" placeholder="good"> than the artists on TV! But do you know what <strong>(14)</strong> <input type="text" class="inline-input" id="p58_7" data-answer="the nicest|nicest" placeholder="nice"> moment for me was? When Sophie and I surprised Mum with the black cab. That was <strong>(15)</strong> <input type="text" class="inline-input" id="p58_8" data-answer="cooler" placeholder="cool"> than anything else in London, believe me.
+        </div>
+    </div>
+
+    <!-- PART 6: p. 59, ex. 6 – Writing: A day in London with Ruby and Ryan -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">6. Writing: A day in London with Ruby and Ryan (p. 59, Ex. 6)</span>
+            <span class="badge">4 Points</span>
+        </div>
+        <p class="task-hint">Complete Ella's text message to her cousins Ruby and Ryan with suitable phrases for suggesting places and giving Tube directions (p. 59, Ex. 6).</p>
+
+        <div class="mc-block">
+            <p class="mc-question">1. Hey you two, I can't wait to see you! ________ go to the Natural History Museum?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="p59_1" value="can_we" data-correct="true">
+                    <div class="box">Can we</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="p59_1" value="are_we">
+                    <div class="box">Are we</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="p59_1" value="did_we">
+                    <div class="box">Did we</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">2. I think ________ a good idea to buy the tickets online because it's cheaper!</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="p59_2" value="it_would_be" data-correct="true">
+                    <div class="box">it would be</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="p59_2" value="it_going_to">
+                    <div class="box">it going to</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="p59_2" value="they_would">
+                    <div class="box">they would</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">3. We can ________ the Tube and ________ at South Kensington station.</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="p59_3" value="take_get_off" data-correct="true">
+                    <div class="box">take ... get off</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="p59_3" value="drive_get_on">
+                    <div class="box">drive ... get on</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="p59_3" value="walk_turn_off">
+                    <div class="box">walk ... turn off</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">4. When you arrive at the station, turn right and walk ________ Thurloe Street. The museum is ________ your right.</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="p59_4" value="along_on" data-correct="true">
+                    <div class="box">along ... on</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="p59_4" value="into_at">
+                    <div class="box">into ... at</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="p59_4" value="under_in">
+                    <div class="box">under ... in</div>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="btn-panel">
+        <button class="btn btn-submit" onclick="evaluateChecklistTest()">Check Answers / Test auswerten</button>
+        <button class="btn btn-reset" onclick="resetChecklistTest()">Reset / Zurücksetzen</button>
+    </div>
+</div>
+
+<script>
+    function cleanStr(str) {
+        return (str || '')
+            .trim()
+            .toLowerCase()
+            .replace(/[’']/g, "'")
+            .replace(/\s+/g, ' ')
+            .replace(/[.,!?;:]/g, '');
+    }
+
+    function evaluateChecklistTest() {
+        let score = 0;
+        const total = 50;
+
+        // Clear previous feedback hints
+        document.querySelectorAll('.feedback-hint').forEach(el => el.remove());
+
+        // 1. Evaluate all text inputs
+        const inputs = document.querySelectorAll('.text-input, .inline-input');
+        inputs.forEach(input => {
+            const rawAllowed = input.getAttribute('data-answer');
+            if (!rawAllowed) return;
+
+            const allowed = rawAllowed.split('|').map(ans => cleanStr(ans));
+            const userVal = cleanStr(input.value);
+
+            input.classList.remove('is-correct', 'is-wrong');
+
+            if (userVal.length > 0 && allowed.includes(userVal)) {
+                score++;
+                input.classList.add('is-correct');
+            } else {
+                input.classList.add('is-wrong');
+                const fb = document.createElement('span');
+                fb.className = 'feedback-hint';
+                if (!input.classList.contains('inline-input')) {
+                    fb.classList.add('block-hint');
+                }
+                fb.innerText = '[' + rawAllowed.split('|')[0] + ']';
+
+                if (input.closest('.row-item')) {
+                    input.closest('.row-item').appendChild(fb);
+                } else if (input.closest('td')) {
+                    input.closest('td').appendChild(fb);
+                } else {
+                    input.insertAdjacentElement('afterend', fb);
+                }
+            }
+        });
+
+        // 2. Evaluate all Multiple Choice radio groups
+        const mcGroups = ['p46_c1', 'p46_c2', 'p59_1', 'p59_2', 'p59_3', 'p59_4'];
+        mcGroups.forEach(grp => {
+            const allRadios = document.querySelectorAll(`input[name="${grp}"]`);
+            const checked = document.querySelector(`input[name="${grp}"]:checked`);
+
+            allRadios.forEach(r => {
+                r.nextElementSibling.classList.remove('is-correct', 'is-wrong');
+            });
+
+            if (checked) {
+                if (checked.getAttribute('data-correct') === 'true') {
+                    score++;
+                    checked.nextElementSibling.classList.add('is-correct');
+                } else {
+                    checked.nextElementSibling.classList.add('is-wrong');
+                    allRadios.forEach(r => {
+                        if (r.getAttribute('data-correct') === 'true') {
+                            r.nextElementSibling.classList.add('is-correct');
+                        }
+                    });
+                }
+            } else {
+                allRadios.forEach(r => {
+                    if (r.getAttribute('data-correct') === 'true') {
+                        r.nextElementSibling.classList.add('is-correct');
+                    }
+                });
+            }
+        });
+
+        // 3. Update Scoreboard
+        const board = document.getElementById('scoreboard');
+        const scoreText = document.getElementById('score-text');
+        const scoreMsg = document.getElementById('score-msg');
+        const pct = Math.round((score / total) * 100);
+
+        board.style.display = 'block';
+
+        if (pct >= 85) {
+            board.style.backgroundColor = 'var(--success-bg)';
+            board.style.color = '#14532d';
+            board.style.border = '2px solid #86efac';
+            scoreText.innerText = `Excellent! ${score} / ${total} Points (${pct}%)`;
+            scoreMsg.innerText = 'Super! You are ready for every exercise on your book checklist.';
+        } else if (pct >= 55) {
+            board.style.backgroundColor = '#fef9c3';
+            board.style.color = '#713f12';
+            board.style.border = '2px solid #fde047';
+            scoreText.innerText = `Good effort! ${score} / ${total} Points (${pct}%)`;
+            scoreMsg.innerText = 'Well done! Review the red marked items (especially spelling rules like busiest/nicest and irregular forms) and try again.';
+        } else {
+            board.style.backgroundColor = 'var(--danger-bg)';
+            board.style.color = '#7f1d1d';
+            board.style.border = '2px solid #fca5a5';
+            scoreText.innerText = `Keep Practicing: ${score} / ${total} Points (${pct}%)`;
+            scoreMsg.innerText = 'Go through p. 43, 45, 46, 58, and 59 in your book again and re-take the test!';
+        }
+
+        board.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetChecklistTest() {
+        document.querySelectorAll('.text-input, .inline-input').forEach(i => {
+            i.value = '';
+            i.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.checked = false;
+            r.nextElementSibling.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.feedback-hint').forEach(e => e.remove());
+        document.getElementById('scoreboard').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
