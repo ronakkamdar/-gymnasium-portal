@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Geographie Klassenarbeit-Trainer – Klasse 6 (Kompletttest)</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-hover: #115e59;
+            --primary-light: #f0fdfa;
+            --accent: #0284c7;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --warn-bg: #fef9c3;
+            --warn-text: #713f12;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --muted: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 16px 12px 70px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        .header-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            border-left: 6px solid var(--primary);
+        }
+
+        .header-card h1 {
+            font-size: 1.45rem;
+            color: #134e4a;
+            margin-bottom: 4px;
+        }
+
+        .header-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .student-inputs {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .student-inputs input {
+            flex: 1;
+            min-width: 180px;
+            min-height: 48px;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .section-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #1e293b;
+        }
+
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #99f6e4;
+            white-space: nowrap;
+        }
+
+        .task-hint {
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 18px;
+        }
+
+        @media (max-width: 720px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .row-item {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 0;
+            border-bottom: 1px dotted #e2e8f0;
+            gap: 6px;
+        }
+
+        .row-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .row-item:last-child {
+            border-bottom: none;
+        }
+
+        .row-label {
+            font-weight: 500;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .text-input, .select-input {
+            width: 210px;
+            max-width: 54%;
+            min-height: 48px;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            background: #ffffff;
+            transition: all 0.2s;
+        }
+
+        .text-input:focus, .select-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+        }
+
+        /* Diagrams & SVG boxes */
+        .diagram-box {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+
+        .svg-responsive {
+            width: 100%;
+            max-width: 680px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* Large touchable cards for Multiple Choice */
+        .mc-block {
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .mc-block:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .mc-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.98rem;
+        }
+
+        .mc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .touch-btn {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .touch-btn input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: #ffffff;
+            font-weight: 600;
+            font-size: 0.92rem;
+            min-height: 52px;
+            transition: all 0.15s;
+        }
+
+        .touch-btn input:checked + .box {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
+        }
+
+        /* Open Free-Text Practice Box (Übe dich selbst) */
+        .free-block {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .free-block textarea {
+            width: 100%;
+            min-height: 76px;
+            margin-top: 8px;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.94rem;
+            resize: vertical;
+        }
+
+        .model-answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 12px;
+            background: #ecfdf5;
+            border-left: 4px solid var(--success);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #064e3b;
+        }
+
+        .btn-panel {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 180px;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 52px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-reset {
+            background-color: #e2e8f0;
+            color: #334155;
+            max-width: 180px;
+        }
+
+        #scoreboard {
+            display: none;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-headline {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .is-correct {
+            border-color: var(--success) !important;
+            background-color: var(--success-bg) !important;
+            color: var(--success) !important;
+            font-weight: 700;
+        }
+
+        .is-wrong {
+            border-color: var(--danger) !important;
+            background-color: var(--danger-bg) !important;
+            color: var(--danger) !important;
+        }
+
+        .feedback-hint {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--danger);
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-card">
+        <h1>Geographie Klasse 6 &ndash; Klassenarbeit-Kompletttest</h1>
+        <p>Alle Themen der Checkliste (Themen 1&ndash;8): Deutschland, Gezeiten, Küstenformen, Sturmfluten, Klima, Wattenmeer, Windparks &amp; Operatoren</p>
+        <div class="student-inputs">
+            <input type="text" placeholder="Name der Schülerin / des Schülers" id="student_name">
+            <input type="text" placeholder="Klasse (z.B. 6b)" id="student_class" style="max-width: 150px;">
+        </div>
+    </div>
+
+    <!-- Score Board -->
+    <div id="scoreboard">
+        <div class="score-headline" id="score-text"></div>
+        <div id="score-msg" style="font-size: 0.95rem;"></div>
+    </div>
+
+    <!-- =====================================================================
+         THEMA 1: Deutschland und die Nordsee
+         ===================================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Thema 1: Deutschland, Bundesländer &amp; Großlandschaften</span>
+            <span class="badge">20 Punkte</span>
+        </div>
+        <p class="task-hint"><strong>1A. Vier Großlandschaften:</strong> Bringe die vier Großlandschaften Deutschlands in die richtige Reihenfolge von <strong>Norden nach Süden</strong> (1 = ganz im Norden, 4 = ganz im Süden).</p>
+
+        <div class="grid-2" style="margin-bottom: 18px;">
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label"><strong>1. Ganz im Norden:</strong></span>
+                    <select class="select-input" id="gl1" data-answer="norddeutsches tiefland">
+                        <option value="">Wähle...</option>
+                        <option value="alpen und alpenvorland">Alpen und Alpenvorland</option>
+                        <option value="norddeutsches tiefland">Norddeutsches Tiefland</option>
+                        <option value="mittelgebirge">Mittelgebirgsschwelle / Mittelgebirge</option>
+                        <option value="sueddeutsches stufenland">Süddeutsches Schichtstufenland</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label"><strong>2. Nördliche Mitte:</strong></span>
+                    <select class="select-input" id="gl2" data-answer="mittelgebirge">
+                        <option value="">Wähle...</option>
+                        <option value="alpen und alpenvorland">Alpen und Alpenvorland</option>
+                        <option value="norddeutsches tiefland">Norddeutsches Tiefland</option>
+                        <option value="mittelgebirge">Mittelgebirgsschwelle / Mittelgebirge</option>
+                        <option value="sueddeutsches stufenland">Süddeutsches Schichtstufenland</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label"><strong>3. Südliche Mitte:</strong></span>
+                    <select class="select-input" id="gl3" data-answer="sueddeutsches stufenland">
+                        <option value="">Wähle...</option>
+                        <option value="alpen und alpenvorland">Alpen und Alpenvorland</option>
+                        <option value="norddeutsches tiefland">Norddeutsches Tiefland</option>
+                        <option value="mittelgebirge">Mittelgebirgsschwelle / Mittelgebirge</option>
+                        <option value="sueddeutsches stufenland">Süddeutsches Schichtstufenland</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row-item">
+                <div class="row-top">
+                    <span class="row-label"><strong>4. Ganz im Süden:</strong></span>
+                    <select class="select-input" id="gl4" data-answer="alpen und alpenvorland">
+                        <option value="">Wähle...</option>
+                        <option value="alpen und alpenvorland">Alpen und Alpenvorland</option>
+                        <option value="norddeutsches tiefland">Norddeutsches Tiefland</option>
+                        <option value="mittelgebirge">Mittelgebirgsschwelle / Mittelgebirge</option>
+                        <option value="sueddeutsches stufenland">Süddeutsches Schichtstufenland</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <p class="task-hint"><strong>1B. Alle 16 Bundesländer &amp; Landeshauptstädte:</strong> Trage zu jedem Bundesland die richtige Landeshauptstadt ein (bei Stadtstaaten den Namen selbst).</p>
+        <div class="grid-2">
+            <div class="row-item"><div class="row-top"><span class="row-label">1. Baden-Württemberg:</span><input type="text" class="text-input" id="bl1" data-answer="stuttgart" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">2. Bayern:</span><input type="text" class="text-input" id="bl2" data-answer="münchen|muenchen" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">3. Berlin (Stadtstaat):</span><input type="text" class="text-input" id="bl3" data-answer="berlin" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">4. Brandenburg:</span><input type="text" class="text-input" id="bl4" data-answer="potsdam" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">5. Bremen (Stadtstaat):</span><input type="text" class="text-input" id="bl5" data-answer="bremen" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">6. Hamburg (Stadtstaat):</span><input type="text" class="text-input" id="bl6" data-answer="hamburg" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">7. Hessen:</span><input type="text" class="text-input" id="bl7" data-answer="wiesbaden" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">8. Mecklenburg-Vorpommern:</span><input type="text" class="text-input" id="bl8" data-answer="schwerin" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">9. Niedersachsen:</span><input type="text" class="text-input" id="bl9" data-answer="hannover" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">10. Nordrhein-Westfalen:</span><input type="text" class="text-input" id="bl10" data-answer="düsseldorf|duesseldorf" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">11. Rheinland-Pfalz:</span><input type="text" class="text-input" id="bl11" data-answer="mainz" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">12. Saarland:</span><input type="text" class="text-input" id="bl12" data-answer="saarbrücken|saarbruecken" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">13. Sachsen:</span><input type="text" class="text-input" id="bl13" data-answer="dresden" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">14. Sachsen-Anhalt:</span><input type="text" class="text-input" id="bl14" data-answer="magdeburg" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">15. Schleswig-Holstein:</span><input type="text" class="text-input" id="bl15" data-answer="kiel" placeholder="Hauptstadt..."></div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">16. Thüringen:</span><input type="text" class="text-input" id="bl16" data-answer="erfurt" placeholder="Hauptstadt..."></div></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         THEMA 2: Gezeiten und Wattenmeer
+         ===================================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Thema 2: Gezeiten, Wasserstandskurve &amp; Wattenmeer</span>
+            <span class="badge">8 Punkte</span>
+        </div>
+        <p class="task-hint">Analysiere die abgebildete Wasserstandskurve (Tide) und ordne alle Fachbegriffe und Werte korrekt zu.</p>
+
+        <div class="diagram-box">
+            <svg class="svg-responsive" viewBox="0 0 680 230">
+                <!-- Achsen -->
+                <line x1="65" y1="25" x2="65" y2="195" stroke="#334155" stroke-width="2" />
+                <line x1="65" y1="195" x2="640" y2="195" stroke="#334155" stroke-width="2" />
+                
+                <!-- Y-Achse Beschriftung -->
+                <text x="55" y="45" text-anchor="end" font-size="12" font-weight="700" fill="#334155">3,5 m</text>
+                <line x1="60" y1="41" x2="630" y2="41" stroke="#cbd5e1" stroke-dasharray="4" />
+                
+                <text x="55" y="165" text-anchor="end" font-size="12" font-weight="700" fill="#334155">1,0 m</text>
+                <line x1="60" y1="161" x2="630" y2="161" stroke="#cbd5e1" stroke-dasharray="4" />
+
+                <text x="20" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" transform="rotate(-90 20 110)">Wasserstand</text>
+
+                <!-- Gezeitenkurve -->
+                <path d="M 80,161 C 145,161 175,41 240,41 C 305,41 335,161 400,161 C 465,161 495,41 560,41" fill="none" stroke="#0284c7" stroke-width="4" />
+
+                <!-- Punkt A: Niedrigwasser -->
+                <circle cx="80" cy="161" r="6" fill="#dc2626" />
+                <text x="80" y="183" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">[ A ]</text>
+
+                <!-- Phase B: Flut (steigend) -->
+                <text x="145" y="95" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">[ B ] &nearr;</text>
+
+                <!-- Punkt C: Hochwasser -->
+                <circle cx="240" cy="41" r="6" fill="#dc2626" />
+                <text x="240" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">[ C ]</text>
+
+                <!-- Phase D: Ebbe (fallend) -->
+                <text x="335" y="95" text-anchor="middle" font-size="13" font-weight="800" fill="#b45309">[ D ] &searr;</text>
+
+                <!-- Pfeil E: Tidenhub -->
+                <line x1="400" y1="41" x2="400" y2="161" stroke="#7c3aed" stroke-width="2.5" />
+                <polygon points="395,48 400,41 405,48" fill="#7c3aed" />
+                <polygon points="395,154 400,161 405,154" fill="#7c3aed" />
+                <text x="410" y="105" text-anchor="start" font-size="13" font-weight="800" fill="#7c3aed">[ E ]</text>
+
+                <!-- X-Achse Zeit -->
+                <text x="80" y="215" text-anchor="middle" font-size="12" fill="#475569">00:00</text>
+                <text x="240" y="215" text-anchor="middle" font-size="12" fill="#475569">06:12</text>
+                <text x="400" y="215" text-anchor="middle" font-size="12" fill="#475569">12:25</text>
+                <text x="560" y="215" text-anchor="middle" font-size="12" fill="#475569">18:37</text>
+            </svg>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 16px;">
+            <div class="row-item"><div class="row-top"><span class="row-label">1. Tiefster Punkt <strong>[A]</strong>:</span>
+                <select class="select-input" id="gz_a" data-answer="niedrigwasser">
+                    <option value="">Wähle...</option>
+                    <option value="hochwasser">Hochwasser (HW)</option>
+                    <option value="niedrigwasser">Niedrigwasser (NW)</option>
+                    <option value="ebbe">Ebbe</option>
+                    <option value="flut">Flut</option>
+                    <option value="tidenhub">Tidenhub</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">2. Steigendes Wasser <strong>[B]</strong>:</span>
+                <select class="select-input" id="gz_b" data-answer="flut">
+                    <option value="">Wähle...</option>
+                    <option value="hochwasser">Hochwasser (HW)</option>
+                    <option value="niedrigwasser">Niedrigwasser (NW)</option>
+                    <option value="ebbe">Ebbe</option>
+                    <option value="flut">Flut</option>
+                    <option value="tidenhub">Tidenhub</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">3. Höchster Punkt <strong>[C]</strong>:</span>
+                <select class="select-input" id="gz_c" data-answer="hochwasser">
+                    <option value="">Wähle...</option>
+                    <option value="hochwasser">Hochwasser (HW)</option>
+                    <option value="niedrigwasser">Niedrigwasser (NW)</option>
+                    <option value="ebbe">Ebbe</option>
+                    <option value="flut">Flut</option>
+                    <option value="tidenhub">Tidenhub</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">4. Fallendes Wasser <strong>[D]</strong>:</span>
+                <select class="select-input" id="gz_d" data-answer="ebbe">
+                    <option value="">Wähle...</option>
+                    <option value="hochwasser">Hochwasser (HW)</option>
+                    <option value="niedrigwasser">Niedrigwasser (NW)</option>
+                    <option value="ebbe">Ebbe</option>
+                    <option value="flut">Flut</option>
+                    <option value="tidenhub">Tidenhub</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">5. Höhenunterschied <strong>[E]</strong>:</span>
+                <select class="select-input" id="gz_e" data-answer="tidenhub">
+                    <option value="">Wähle...</option>
+                    <option value="hochwasser">Hochwasser (HW)</option>
+                    <option value="niedrigwasser">Niedrigwasser (NW)</option>
+                    <option value="ebbe">Ebbe</option>
+                    <option value="flut">Flut</option>
+                    <option value="tidenhub">Tidenhub</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">6. Berechne den Tidenhub im Diagramm (in m):</span>
+                <input type="text" class="text-input" id="gz_hub" data-answer="2,5|2.5|2,5 m|2.5 m|2,50" placeholder="z.B. 2,5 m">
+            </div></div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">7. Wie entsteht auf der Erde auf beiden Seiten gleichzeitig ein Flutberg (Gezeitenmodell)?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="gz_mod" value="a" data-correct="true">
+                    <div class="box">Auf der mondzugewandten Seite durch die Anziehungskraft des Mondes, auf der mondabgewandten Seite durch die Fliehkraft der Erdbewegung.</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="gz_mod" value="b">
+                    <div class="box">Durch starke Meeresströmungen und den Wind, der das Wasser zweimal am Tag an die Küste drückt.</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">8. Was versteht man unter einer kompletten „Tide“?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="gz_tide" value="a" data-correct="true">
+                    <div class="box">Einmal Ebbe und einmal Flut zusammen (dauert ca. 12 Stunden und 25 Minuten).</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="gz_tide" value="b">
+                    <div class="box">Nur die Zeit, in der das Watt trockenfällt.</div>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         THEMA 3: Küstenformen (Steilküste & Flachküste)
+         ===================================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Thema 3: Küstenformen &ndash; Steilküste &amp; Flachküste</span>
+            <span class="badge">6 Punkte</span>
+        </div>
+        <p class="task-hint">Beschrifte die Skizze der <strong>Steilküste</strong> und beantworte die Fragen zur Flachküste.</p>
+
+        <div class="diagram-box">
+            <svg class="svg-responsive" viewBox="0 0 640 210">
+                <!-- Meer -->
+                <rect x="280" y="145" width="340" height="50" fill="#bae6fd" />
+                <path d="M 280,145 Q 300,138 320,145 T 360,145 T 400,145 T 440,145 T 480,145 T 520,145 T 560,145 T 600,145" fill="none" stroke="#0284c7" stroke-width="2.5" />
+                
+                <!-- Fels / Steilküste -->
+                <polygon points="20,25 180,25 180,105 145,125 185,145 280,165 620,195 20,195" fill="#d6d3d1" stroke="#57534e" stroke-width="2" />
+                <!-- Grüner Rasen oben -->
+                <line x1="20" y1="25" x2="180" y2="25" stroke="#16a34a" stroke-width="5" />
+
+                <!-- Label 1: Kliff -->
+                <text x="120" y="75" font-weight="800" fill="#1e293b">[ 1 ]</text>
+                <line x1="150" y1="72" x2="178" y2="72" stroke="#1e293b" stroke-width="1.5" />
+
+                <!-- Label 2: Brandungshohlkehle -->
+                <text x="70" y="128" font-weight="800" fill="#dc2626">[ 2 ]</text>
+                <line x1="100" y1="125" x2="143" y2="125" stroke="#dc2626" stroke-width="1.5" />
+
+                <!-- Label 3: Uferscholle / Brandungsplatte -->
+                <text x="235" y="130" font-weight="800" fill="#0f766e">[ 3 ]</text>
+                <line x1="245" y1="135" x2="235" y2="155" stroke="#0f766e" stroke-width="1.5" />
+
+                <!-- Label 4: Blockstrand (Felsbrocken) -->
+                <ellipse cx="290" cy="162" rx="10" ry="6" fill="#78716c" />
+                <ellipse cx="315" cy="166" rx="12" ry="7" fill="#78716c" />
+                <text x="310" y="120" font-weight="800" fill="#4338ca">[ 4 ]</text>
+                <line x1="315" y1="125" x2="310" y2="158" stroke="#4338ca" stroke-width="1.5" />
+            </svg>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 16px;">
+            <div class="row-item"><div class="row-top"><span class="row-label">1. Steile Felswand <strong>[1]</strong>:</span>
+                <select class="select-input" id="sk1" data-answer="kliff">
+                    <option value="">Wähle...</option>
+                    <option value="kliff">Kliff</option>
+                    <option value="brandungshohlkehle">Brandungshohlkehle</option>
+                    <option value="uferscholle">Uferscholle (Brandungsplatte)</option>
+                    <option value="blockstrand">Blockstrand</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">2. Ausgewaschene Kerbe <strong>[2]</strong>:</span>
+                <select class="select-input" id="sk2" data-answer="brandungshohlkehle">
+                    <option value="">Wähle...</option>
+                    <option value="kliff">Kliff</option>
+                    <option value="brandungshohlkehle">Brandungshohlkehle</option>
+                    <option value="uferscholle">Uferscholle (Brandungsplatte)</option>
+                    <option value="blockstrand">Blockstrand</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">3. Flacher Felsboden im Wasser <strong>[3]</strong>:</span>
+                <select class="select-input" id="sk3" data-answer="uferscholle">
+                    <option value="">Wähle...</option>
+                    <option value="kliff">Kliff</option>
+                    <option value="brandungshohlkehle">Brandungshohlkehle</option>
+                    <option value="uferscholle">Uferscholle (Brandungsplatte)</option>
+                    <option value="blockstrand">Blockstrand</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">4. Abgestürzte Felsbrocken <strong>[4]</strong>:</span>
+                <select class="select-input" id="sk4" data-answer="blockstrand">
+                    <option value="">Wähle...</option>
+                    <option value="kliff">Kliff</option>
+                    <option value="brandungshohlkehle">Brandungshohlkehle</option>
+                    <option value="uferscholle">Uferscholle (Brandungsplatte)</option>
+                    <option value="blockstrand">Blockstrand</option>
+                </select>
+            </div></div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">5. Was passiert an einer Steilküste durch die Wirkung der Brandung?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="kf_abtrag" value="a" data-correct="true">
+                    <div class="box">Abtragung (Erosion): Die Wellen waschen eine Brandungshohlkehle aus, das Kliff stürzt nach und die Küste weicht zurück.</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="kf_abtrag" value="b">
+                    <div class="box">Ablagerung: Die Wellen spülen feinen Sand an, aus dem hohe Sanddünen wachsen.</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">6. Wie entstehen Sandstrand und Dünen an einer Flachküste?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="kf_flach" value="a" data-correct="true">
+                    <div class="box">Wellen lagern Sand ab (Sandstrand). Der trockene Sand wird vom Wind verweht und an Hindernissen/Pflanzen zu Dünen aufgehäuft.</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="kf_flach" value="b">
+                    <div class="box">Durch Erdbeben unter dem Meeresboden wird der Strand nach oben gedrückt.</div>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         THEMA 4: Sturmfluten und Küstenschutz
+         ===================================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Thema 4: Sturmfluten und Küstenschutz</span>
+            <span class="badge">5 Punkte</span>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">1. Wann spricht man an der Nordsee von einer „Sturmflut“ (Unterschied zum normalen Hochwasser)?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="sf1" value="a" data-correct="true">
+                    <div class="box">Wenn starker auflandiger Wind (Sturm aus Nordwest) das Wasser zusätzlich an die Küste drückt und der Pegel mindestens 1,5 m über dem mittleren Hochwasser liegt.</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="sf1" value="b">
+                    <div class="box">Wenn es an der Küste stark regnet und der Wind vom Land auf das Meer hinaus weht (ablandiger Wind).</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">2. Welche Küstenschutzmaßnahme bildet die Hauptschutzlinie gegen Sturmfluten an der Nordseeküste?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="sf2" value="a" data-correct="true">
+                    <div class="box">Der Deich (ein hoher, begrünter Erdwall, der das dahinterliegende tiefe Marschland vor Überschwemmung schützt).</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="sf2" value="b">
+                    <div class="box">Buhnen (Holzpfahlreihen quer zum Strand, die nur den Wind abbremsen).</div>
+                </label>
+            </div>
+        </div>
+
+        <p class="task-hint"><strong>3. Weitere Küstenschutzmaßnahmen:</strong> Ordne die Begriffe ihrer Funktionsweise zu.</p>
+        <div class="grid-2">
+            <div class="row-item"><div class="row-top"><span class="row-label">a) Pfahlreihen quer zum Strand bremsen die Strömung und verhindern Sandabtrag:</span>
+                <select class="select-input" id="ks_a" data-answer="buhnen">
+                    <option value="">Wähle...</option>
+                    <option value="buhnen">Buhnen</option>
+                    <option value="tetrapoden">Tetrapoden</option>
+                    <option value="sperrwerk">Sturmflutsperrwerk</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">b) Vierbeinige Betonblöcke brechen die Wellenkraft vor Inseln/Deichen:</span>
+                <select class="select-input" id="ks_b" data-answer="tetrapoden">
+                    <option value="">Wähle...</option>
+                    <option value="buhnen">Buhnen</option>
+                    <option value="tetrapoden">Tetrapoden</option>
+                    <option value="sperrwerk">Sturmflutsperrwerk</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">c) Verschließt Flussmündungen (z.B. Eidersperrwerk) bei Sturmflut mit großen Toren:</span>
+                <select class="select-input" id="ks_c" data-answer="sperrwerk">
+                    <option value="">Wähle...</option>
+                    <option value="buhnen">Buhnen</option>
+                    <option value="tetrapoden">Tetrapoden</option>
+                    <option value="sperrwerk">Sturmflutsperrwerk</option>
+                </select>
+            </div></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         THEMA 5: Maritimes und kontinentales Klima (Helgoland vs. Pforzheim)
+         ===================================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Thema 5: Maritimes &amp; kontinentales Klima (Helgoland vs. Pforzheim)</span>
+            <span class="badge">5 Punkte</span>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">1. Wie unterscheiden sich die Temperaturverläufe von Helgoland (maritim) und Pforzheim (kontinentaler geprägt)?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="kl1" value="a" data-correct="true">
+                    <div class="box">Helgoland hat kühle Sommer, milde Winter und eine geringe Jahrestemperaturschwankung. Pforzheim hat heißere Sommer und kältere Winter.</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="kl1" value="b">
+                    <div class="box">Helgoland hat im Sommer über 35 °C und im Winter strengen Dauerfrost, während es in Pforzheim immer gleich warm ist.</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">2. Warum ist es auf Helgoland im Sommer kühler und im Winter milder als im Binnenland (Pforzheim)?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="kl2" value="a" data-correct="true">
+                    <div class="box">Wasser erwärmt sich im Sommer viel langsamer als Land (kühlt die Luft) und gibt im Winter die gespeicherte Wärme langsam wieder ab (wärmt die Luft).</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="kl2" value="b">
+                    <div class="box">Weil Helgoland näher am Äquator liegt als Pforzheim und deshalb mehr Sonnenstunden hat.</div>
+                </label>
+            </div>
+        </div>
+
+        <p class="task-hint"><strong>3. Klimadiagramm-Werte bestimmen:</strong> Nutze die Beispielwerte von Helgoland (kältester Monat Februar: 2 °C; wärmster Monat August: 17 °C).</p>
+        <div class="grid-2">
+            <div class="row-item"><div class="row-top"><span class="row-label">a) Berechne die Jahrestemperaturschwankung für Helgoland (in °C):</span>
+                <input type="text" class="text-input" id="kl_schw" data-answer="15|15 °c|15 grad" placeholder="z.B. 15">
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">b) Welcher Klimatyp herrscht direkt an der Nordseeküste?</span>
+                <select class="select-input" id="kl_typ" data-answer="maritimes klima">
+                    <option value="">Wähle...</option>
+                    <option value="maritimes klima">Maritimes Klima (Seeklima)</option>
+                    <option value="kontinentales klima">Kontinentales Klima (Landklima)</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">c) Wie verhalten sich Landmassen im Vergleich zu Wasser?</span>
+                <select class="select-input" id="kl_land" data-answer="schneller">
+                    <option value="">Wähle...</option>
+                    <option value="schneller">Erwärmen sich schneller und kühlen schneller ab</option>
+                    <option value="langsamer">Erwärmen sich langsamer und kühlen langsamer ab</option>
+                </select>
+            </div></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         THEMA 6 & 7: Nationalpark Wattenmeer & Windparks an der Nordsee
+         ===================================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Thema 6 &amp; 7: Nationalpark Wattenmeer &amp; Windparks</span>
+            <span class="badge">6 Punkte</span>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">1. Warum ist das Wattenmeer ein unverzichtbarer Lebensraum für Millionen Zugvögel und Seehunde?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="wm1" value="a" data-correct="true">
+                    <div class="box">Extrem hoher Nahrungsreichtum (Wattwürmer, Muscheln, Krebse) als „Tankstelle“ für Zugvögel sowie ungestörte Sandbänke zum Ausruhen und für die Aufzucht der Seehundjungen.</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="wm1" value="b">
+                    <div class="box">Weil das Wasser dort süß ist und keine Raubtiere vorkommen.</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">2. Warum gelten im Nationalpark Wattenmeer strenge Besucherregeln (z.B. Wegegebot, Hunde an die Leine, Schutzzonen nicht betreten)?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="wm2" value="a" data-correct="true">
+                    <div class="box">Damit Zugvögel ungestört fressen können (sonst verbrauchen sie bei Flucht lebenswichtige Energie) und Seehundmütter ihre Jungen nicht verlassen.</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="wm2" value="b">
+                    <div class="box">Damit die Touristen keine Muscheln für Souvenirshops sammeln.</div>
+                </label>
+            </div>
+        </div>
+
+        <p class="task-hint"><strong>3. Windenergie an der Nordsee (Onshore vs. Offshore):</strong></p>
+        <div class="grid-2" style="margin-bottom: 14px;">
+            <div class="row-item"><div class="row-top"><span class="row-label">a) Windpark an Land (Küste / Binnenland):</span>
+                <select class="select-input" id="wp_on" data-answer="onshore">
+                    <option value="">Wähle...</option>
+                    <option value="onshore">Onshore-Windpark</option>
+                    <option value="offshore">Offshore-Windpark</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">b) Windpark draußen auf dem offenen Meer:</span>
+                <select class="select-input" id="wp_off" data-answer="offshore">
+                    <option value="">Wähle...</option>
+                    <option value="onshore">Onshore-Windpark</option>
+                    <option value="offshore">Offshore-Windpark</option>
+                </select>
+            </div></div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">4. Warum baut man auf der Nordsee teure Offshore-Windparks, obwohl Bau und Wartung aufwendig sind?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="wp_pro" value="a" data-correct="true">
+                    <div class="box">Auf dem offenen Meer weht der Wind viel stärker und gleichmäßiger (keine Hindernisse), sodass mehr Strom erzeugt wird und Anwohner an Land nicht gestört werden.</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="wp_pro" value="b">
+                    <div class="box">Weil auf dem Meer keine Stromkabel verlegt werden müssen.</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="mc-block">
+            <p class="mc-question">5. Welches Problem ist mit Offshore-Windparks in der Nordsee verbunden?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="wp_con" value="a" data-correct="true">
+                    <div class="box">Baulärm (Rammarbeiten) stört Schweinswale/Seehunde, Gefahr für Zugvögel und Schifffahrt, teure Unterwasser-Seekabel und Salzwasser-Korrosion.</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="wp_con" value="b">
+                    <div class="box">Sie verbrauchen zu viel Süßwasser und erzeugen schädliche Abgase.</div>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         THEMA 8: Fachmethoden, Operatoren & "Übe dich selbst"-Aufgaben
+         ===================================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Thema 8: Arbeitsaufträge (Operatoren) &amp; Übungsaufgaben (Seite 2)</span>
+            <span class="badge">4 Punkte</span>
+        </div>
+        <p class="task-hint"><strong>8A. Operatoren unterscheiden:</strong> Ordne die vier Arbeitsaufträge ihrer genauen Bedeutung zu.</p>
+
+        <div class="grid-2" style="margin-bottom: 18px;">
+            <div class="row-item"><div class="row-top"><span class="row-label">1. Fakten/Begriffe ohne Erläuterung aufzählen:</span>
+                <select class="select-input" id="op1" data-answer="nennen">
+                    <option value="">Wähle Operator...</option>
+                    <option value="nennen">nennen</option>
+                    <option value="beschreiben">beschreiben</option>
+                    <option value="erklaeren">erklären</option>
+                    <option value="beurteilen">beurteilen</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">2. Merkmale einer Karte/eines Bildes geordnet wiedergeben:</span>
+                <select class="select-input" id="op2" data-answer="beschreiben">
+                    <option value="">Wähle Operator...</option>
+                    <option value="nennen">nennen</option>
+                    <option value="beschreiben">beschreiben</option>
+                    <option value="erklaeren">erklären</option>
+                    <option value="beurteilen">beurteilen</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">3. Ursachen, Gründe und Zusammenhänge deutlich machen:</span>
+                <select class="select-input" id="op3" data-answer="erklaeren">
+                    <option value="">Wähle Operator...</option>
+                    <option value="nennen">nennen</option>
+                    <option value="beschreiben">beschreiben</option>
+                    <option value="erklaeren">erklären</option>
+                    <option value="beurteilen">beurteilen</option>
+                </select>
+            </div></div>
+            <div class="row-item"><div class="row-top"><span class="row-label">4. Eigene Meinung abwägend mit Pro-/Contra-Argumenten begründen:</span>
+                <select class="select-input" id="op4" data-answer="beurteilen">
+                    <option value="">Wähle Operator...</option>
+                    <option value="nennen">nennen</option>
+                    <option value="beschreiben">beschreiben</option>
+                    <option value="erklaeren">erklären</option>
+                    <option value="beurteilen">beurteilen</option>
+                </select>
+            </div></div>
+        </div>
+
+        <p class="task-hint"><strong>8B. Transferaufgaben aus „Übe dich selbst“ (Seite 2):</strong> Formuliere deine Antworten in vollständigen Sätzen. Beim Klick auf „Test auswerten“ werden dir die Musterlösungen zum Selbstvergleich eingeblendet.</p>
+
+        <div class="free-block">
+            <label for="free_see"><strong>Aufgabe 4 (Seite 2):</strong> Eine Familie möchte im Nationalpark Wattenmeer Seehunde aus nächster Nähe fotografieren. Beurteile, ob das sinnvoll ist, und begründe deine Entscheidung.</label>
+            <textarea id="free_see" placeholder="Schreibe hier dein begründetes Urteil in vollständigen Sätzen..."></textarea>
+            <div class="model-answer" id="ans_free_see">
+                <strong>Musterlösung (Beurteilen):</strong> Nein, das ist nicht sinnvoll. Wenn man sich Seehunden aus nächster Nähe nähert, erschrecken die Tiere und flüchten ins Wasser. Besonders für Jungtiere (Heuler) ist das gefährlich, da sie von ihrer Mutter getrennt werden können und dann verhungern. Man sollte Abstand halten, auf den Wegen bleiben und ein Fernglas oder Teleobjektiv benutzen.
+            </div>
+        </div>
+
+        <div class="free-block">
+            <label for="free_wind"><strong>Aufgabe 5 (Seite 2):</strong> Erläutere zwei Gründe, warum Menschen Windparks in der Nordsee bauen, und nenne ein Problem dieser Anlagen.</label>
+            <textarea id="free_wind" placeholder="Schreibe hier zwei Gründe (Pro) und ein Problem (Contra)..."></textarea>
+            <div class="model-answer" id="ans_free_wind">
+                <strong>Musterlösung (Erläutern &amp; Nennen):</strong><br>
+                <em>Zwei Gründe:</em> 1. Auf der offenen Nordsee weht der Wind viel stärker und gleichmäßiger als an Land, wodurch deutlich mehr klimafreundlicher Strom erzeugt wird. 2. Auf dem Meer gibt es keine Anwohner, die sich durch Schattenwurf oder Geräusche gestört fühlen.<br>
+                <em>Ein Problem:</em> Durch den Baulärm beim Einrammen der Fundamente werden Meerestiere wie Schweinswale und Seehunde gestört oder geschädigt (weitere Probleme: Gefahr für Zugvögel, hohe Bau- und Wartungskosten durch Salzwasser).
+            </div>
+        </div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="btn-panel">
+        <button class="btn btn-submit" onclick="evaluateGeoTest()">Test auswerten &amp; Musterlösungen zeigen</button>
+        <button class="btn btn-reset" onclick="resetGeoTest()">Zurücksetzen</button>
+    </div>
+</div>
+
+<script>
+    function cleanStr(str) {
+        return (str || '')
+            .trim()
+            .toLowerCase()
+            .replace(/ä/g, 'ae')
+            .replace(/ö/g, 'oe')
+            .replace(/ü/g, 'ue')
+            .replace(/ß/g, 'ss')
+            .replace(/\s+/g, ' ')
+            .replace(/[.,!?;:]/g, '');
+    }
+
+    function evaluateGeoTest() {
+        let score = 0;
+        const total = 48;
+
+        // Vorherige Hinweise entfernen
+        document.querySelectorAll('.feedback-hint').forEach(e => e.remove());
+
+        // 1. Text-Inputs und Selects auswerten
+        const fields = document.querySelectorAll('.text-input, .select-input');
+        fields.forEach(field => {
+            const rawAllowed = field.getAttribute('data-answer');
+            if (!rawAllowed) return;
+
+            const validAnswers = rawAllowed.split('|').map(x => cleanStr(x));
+            const userVal = cleanStr(field.value);
+
+            field.classList.remove('is-correct', 'is-wrong');
+
+            if (userVal.length > 0 && validAnswers.includes(userVal)) {
+                score++;
+                field.classList.add('is-correct');
+            } else {
+                field.classList.add('is-wrong');
+                const fb = document.createElement('div');
+                fb.className = 'feedback-hint';
+                const displayAns = rawAllowed.split('|')[0];
+                fb.innerText = 'Lösung: ' + displayAns.charAt(0).toUpperCase() + displayAns.slice(1);
+                field.closest('.row-item').appendChild(fb);
+            }
+        });
+
+        // 2. Multiple Choice Radio-Gruppen auswerten
+        const radioGroups = [
+            'gz_mod', 'gz_tide',
+            'kf_abtrag', 'kf_flach',
+            'sf1', 'sf2',
+            'kl1', 'kl2',
+            'wm1', 'wm2', 'wp_pro', 'wp_con'
+        ];
+
+        radioGroups.forEach(grp => {
+            const allRadios = document.querySelectorAll(`input[name="${grp}"]`);
+            const checked = document.querySelector(`input[name="${grp}"]:checked`);
+
+            allRadios.forEach(r => {
+                r.nextElementSibling.classList.remove('is-correct', 'is-wrong');
+            });
+
+            if (checked) {
+                if (checked.getAttribute('data-correct') === 'true') {
+                    score++;
+                    checked.nextElementSibling.classList.add('is-correct');
+                } else {
+                    checked.nextElementSibling.classList.add('is-wrong');
+                    allRadios.forEach(r => {
+                        if (r.getAttribute('data-correct') === 'true') {
+                            r.nextElementSibling.classList.add('is-correct');
+                        }
+                    });
+                }
+            } else {
+                allRadios.forEach(r => {
+                    if (r.getAttribute('data-correct') === 'true') {
+                        r.nextElementSibling.classList.add('is-correct');
+                    }
+                });
+            }
+        });
+
+        // 3. Musterlösungen für freie Textaufgaben einblenden
+        document.querySelectorAll('.model-answer').forEach(box => {
+            box.style.display = 'block';
+        });
+
+        // 4. Scoreboard aktualisieren
+        const board = document.getElementById('scoreboard');
+        const scoreText = document.getElementById('score-text');
+        const scoreMsg = document.getElementById('score-msg');
+        const pct = Math.round((score / total) * 100);
+
+        board.style.display = 'block';
+
+        if (pct >= 85) {
+            board.style.backgroundColor = 'var(--success-bg)';
+            board.style.color = '#14532d';
+            board.style.border = '2px solid #86efac';
+            scoreText.innerText = `Hervorragend! ${score} / ${total} Punkte (${pct}%)`;
+            scoreMsg.innerText = 'Super! Du bist optimal auf die Geographie-Klassenarbeit vorbereitet. Vergleiche unten noch deine freien Sätze mit den Musterlösungen!';
+        } else if (pct >= 55) {
+            board.style.backgroundColor = 'var(--warn-bg)';
+            board.style.color = 'var(--warn-text)';
+            board.style.border = '2px solid #fde047';
+            scoreText.innerText = `Gute Leistung! ${score} / ${total} Punkte (${pct}%)`;
+            scoreMsg.innerText = 'Schon sehr solide! Schau dir die rot markierten Aufgaben (z.B. einzelne Landeshauptstädte oder Fachbegriffe) noch einmal gezielt an.';
+        } else {
+            board.style.backgroundColor = 'var(--danger-bg)';
+            board.style.color = '#7f1d1d';
+            board.style.border = '2px solid #fca5a5';
+            scoreText.innerText = `Noch Übungsbedarf: ${score} / ${total} Punkte (${pct}%)`;
+            scoreMsg.innerText = 'Nutze die angezeigten Lösungen, um deine Checkliste Thema für Thema durchzugehen, und starte danach einen neuen Durchgang!';
+        }
+
+        board.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetGeoTest() {
+        document.querySelectorAll('.text-input').forEach(i => {
+            i.value = '';
+            i.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.select-input').forEach(s => {
+            s.value = '';
+            s.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.checked = false;
+            r.nextElementSibling.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('textarea').forEach(t => {
+            t.value = '';
+        });
+        document.querySelectorAll('.model-answer').forEach(box => {
+            box.style.display = 'none';
+        });
+        document.querySelectorAll('.feedback-hint').forEach(e => e.remove());
+        document.getElementById('scoreboard').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
