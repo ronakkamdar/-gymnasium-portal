@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mathematik Gesamttest – Klasse 6 (Verhältnisse, Dezimalzahlen &amp; Bruchrechnung)</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --warn-bg: #fef9c3;
+            --warn-text: #713f12;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --muted: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 16px 12px 70px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .header-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+            border-left: 6px solid var(--primary);
+        }
+
+        .header-card h1 {
+            font-size: 1.45rem;
+            color: #1e3a8a;
+            margin-bottom: 4px;
+        }
+
+        .header-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .student-inputs {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .student-inputs input {
+            flex: 1;
+            min-width: 180px;
+            min-height: 48px;
+            padding: 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .section-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 1.18rem;
+            color: #1e293b;
+        }
+
+        .badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #bfdbfe;
+            white-space: nowrap;
+        }
+
+        .sub-title {
+            font-weight: 700;
+            font-size: 1.02rem;
+            color: #1e3a8a;
+            margin: 18px 0 8px 0;
+            padding-top: 12px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .sub-title:first-of-type {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .task-hint {
+            font-size: 0.92rem;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+
+        /* Vertical Fractions */
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            vertical-align: middle;
+            text-align: center;
+            font-size: 0.94em;
+            padding: 0 3px;
+        }
+
+        .frac > .num {
+            border-bottom: 1.5px solid currentColor;
+            padding: 0 2px 1px 2px;
+            line-height: 1.1;
+        }
+
+        .frac > .den {
+            padding: 1px 2px 0 2px;
+            line-height: 1.1;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 10px 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px 14px;
+        }
+
+        .item-box {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .item-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .item-label {
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .math-input, .select-input {
+            width: 115px;
+            min-height: 46px;
+            text-align: center;
+            padding: 8px 8px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            outline: none;
+            background: #ffffff;
+            transition: all 0.2s;
+        }
+
+        .select-input {
+            width: auto;
+            min-width: 110px;
+        }
+
+        .math-input:focus, .select-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .diagram-box {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .svg-responsive {
+            width: 100%;
+            max-width: 740px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .mc-block {
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .mc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .touch-btn {
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .touch-btn input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 12px 10px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: #ffffff;
+            font-weight: 600;
+            font-size: 0.92rem;
+            min-height: 50px;
+            transition: all 0.15s;
+        }
+
+        .touch-btn input:checked + .box {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+        }
+
+        .free-block {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            margin-top: 12px;
+        }
+
+        .free-block textarea {
+            width: 100%;
+            min-height: 70px;
+            margin-top: 8px;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.94rem;
+            resize: vertical;
+        }
+
+        .model-answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 12px;
+            background: #ecfdf5;
+            border-left: 4px solid var(--success);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #064e3b;
+        }
+
+        .btn-panel {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 180px;
+            padding: 14px 20px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 52px;
+        }
+
+        .btn-submit {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-reset {
+            background-color: #e2e8f0;
+            color: #334155;
+            max-width: 180px;
+        }
+
+        #scoreboard {
+            display: none;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-headline {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .is-correct {
+            border-color: var(--success) !important;
+            background-color: var(--success-bg) !important;
+            color: var(--success) !important;
+            font-weight: 700;
+        }
+
+        .is-wrong {
+            border-color: var(--danger) !important;
+            background-color: var(--danger-bg) !important;
+            color: var(--danger) !important;
+        }
+
+        .feedback-hint {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--danger);
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-card">
+        <h1>Mathematik Gesamttest &ndash; Klasse 6</h1>
+        <p>Alle Aufgaben aus den Arbeitsblättern: Verhältnisse &amp; Anteile (Abschnitt 6), Dezimalzahlen &amp; Zahlengerade (Abschnitt 7), Dezimalzahlen vergleichen (Abschnitt 8) sowie Addieren &amp; Subtrahieren von Brüchen (Abschnitt 1 &amp; Zusatz)</p>
+        <div class="student-inputs">
+            <input type="text" placeholder="Name der Schülerin / des Schülers" id="student_name">
+            <input type="text" placeholder="Klasse (z.B. 6b)" id="student_class" style="max-width: 150px;">
+        </div>
+    </div>
+
+    <!-- Score Board -->
+    <div id="scoreboard">
+        <div class="score-headline" id="score-text"></div>
+        <div id="score-msg" style="font-size: 0.95rem;"></div>
+    </div>
+
+    <!-- =====================================================================
+         ABSCHNITT 6: Verhältnisse & Anteile
+         ===================================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Abschnitt 6: Verhältnisse und Anteile</span>
+            <span class="badge">5 Punkte</span>
+        </div>
+
+        <div class="sub-title">Aufgabe 2 &amp; 3: Verhältnisse bestimmen</div>
+        <div class="diagram-box" style="display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap;">
+            <!-- Kreis mit 10 Sektoren: 5 gefärbt, 5 nicht gefärbt -->
+            <svg width="130" height="130" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="54" fill="#f8fafc" stroke="#334155" stroke-width="2" />
+                <!-- 5 abwechselnd gefärbte Sektoren à 36 Grad -->
+                <path d="M 60,60 L 60,6 A 54,54 0 0,1 91.7,16.3 Z" fill="#d97706" stroke="#334155" stroke-width="1.2" />
+                <path d="M 60,60 L 91.7,16.3 A 54,54 0 0,1 111.4,43.3 Z" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+                <path d="M 60,60 L 111.4,43.3 A 54,54 0 0,1 111.4,76.7 Z" fill="#d97706" stroke="#334155" stroke-width="1.2" />
+                <path d="M 60,60 L 111.4,76.7 A 54,54 0 0,1 91.7,103.7 Z" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+                <path d="M 60,60 L 91.7,103.7 A 54,54 0 0,1 60,114 Z" fill="#d97706" stroke="#334155" stroke-width="1.2" />
+                <path d="M 60,60 L 60,114 A 54,54 0 0,1 28.3,103.7 Z" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+                <path d="M 60,60 L 28.3,103.7 A 54,54 0 0,1 8.6,76.7 Z" fill="#d97706" stroke="#334155" stroke-width="1.2" />
+                <path d="M 60,60 L 8.6,76.7 A 54,54 0 0,1 8.6,43.3 Z" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+                <path d="M 60,60 L 8.6,43.3 A 54,54 0 0,1 28.3,16.3 Z" fill="#d97706" stroke="#334155" stroke-width="1.2" />
+                <path d="M 60,60 L 28.3,16.3 A 54,54 0 0,1 60,6 Z" fill="#ffffff" stroke="#334155" stroke-width="1.2" />
+            </svg>
+            <div style="text-align:left; max-width:520px; font-size:0.94rem;">
+                <strong>Nr. 2:</strong> Gib beim abgebildeten Kreis (10 Sektoren, davon 5 orange gefärbt) das Verhältnis der gefärbten zu den nicht gefärbten Sektoren an (z.B. <code>5:5</code> oder gekürzt <code>1:1</code>).<br><br>
+                <strong>Nr. 3:</strong> In der Klasse 6a gibt es <strong>16 Kinder</strong>, die mit dem Fahrrad zur Schule kommen. Die anderen <strong>12 Kinder</strong> kommen mit dem Bus. Bestimme das Verhältnis der Fahrradkinder zu den Buskindern mit möglichst kleinen Zahlen.
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 14px;">
+            <div class="item-box">
+                <div class="item-top">
+                    <span class="item-label">Nr. 2) Verhältnis gefärbt : nicht gefärbt =</span>
+                    <input type="text" class="math-input" id="s6_2" data-answer="1:1|5:5" placeholder="z.B. 1:1">
+                </div>
+            </div>
+            <div class="item-box">
+                <div class="item-top">
+                    <span class="item-label">Nr. 3) Verhältnis Fahrrad : Bus (gekürzt) =</span>
+                    <input type="text" class="math-input" id="s6_3" data-answer="4:3" placeholder="z.B. 4:3">
+                </div>
+            </div>
+        </div>
+
+        <div class="sub-title">Aufgabe 7: Ordne die Kärtchen geeignet zu</div>
+        <p class="task-hint">Ordne jedem Verhältnis (1, 2, 3) die passenden Anteile vom Ganzen (A, B, C) zu:</p>
+        <div class="grid-3">
+            <div class="item-box">
+                <div class="item-top">
+                    <span class="item-label"><strong>1)</strong> Verhältnis <b>2 : 5</b> &harr;</span>
+                    <select class="select-input" id="s6_7a" data-answer="C">
+                        <option value="">Wähle...</option>
+                        <option value="A">A (1/7 und 6/7)</option>
+                        <option value="B">B (2/5 und 3/5)</option>
+                        <option value="C">C (2/7 und 5/7)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="item-box">
+                <div class="item-top">
+                    <span class="item-label"><strong>2)</strong> Verhältnis <b>1 : 6</b> &harr;</span>
+                    <select class="select-input" id="s6_7b" data-answer="A">
+                        <option value="">Wähle...</option>
+                        <option value="A">A (1/7 und 6/7)</option>
+                        <option value="B">B (2/5 und 3/5)</option>
+                        <option value="C">C (2/7 und 5/7)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="item-box">
+                <div class="item-top">
+                    <span class="item-label"><strong>3)</strong> Verhältnis <b>2 : 3</b> &harr;</span>
+                    <select class="select-input" id="s6_7c" data-answer="B">
+                        <option value="">Wähle...</option>
+                        <option value="A">A (1/7 und 6/7)</option>
+                        <option value="B">B (2/5 und 3/5)</option>
+                        <option value="C">C (2/7 und 5/7)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ABSCHNITT 7: Dezimalzahlen & Brüche
+         ===================================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Abschnitt 7: Dezimalzahlen, Brüche &amp; Zahlengerade</span>
+            <span class="badge">37 Punkte</span>
+        </div>
+
+        <div class="sub-title">Aufgabe 2: Ergänze die Dezimal- bzw. Bruchschreibweise auf der Zahlengerade (Schrittweite 0,1 = 1/10)</div>
+        <div class="grid-3">
+            <div class="item-box"><div class="item-top"><span class="item-label">Über <b>-0,2</b> (Bruch):</span><input type="text" class="math-input" id="s7_2_1" data-answer="-2/10|-1/5" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Unter <b>-1/10</b> (Dezimal):</span><input type="text" class="math-input" id="s7_2_2" data-answer="-0,1|-0.1" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Unter <b>1/10</b> (Dezimal):</span><input type="text" class="math-input" id="s7_2_3" data-answer="0,1|0.1" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Unter <b>3/10</b> (Dezimal):</span><input type="text" class="math-input" id="s7_2_4" data-answer="0,3|0.3" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Über <b>0,5</b> (Bruch):</span><input type="text" class="math-input" id="s7_2_5" data-answer="5/10|1/2" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Unter <b>8/10</b> (Dezimal):</span><input type="text" class="math-input" id="s7_2_6" data-answer="0,8|0.8" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Über <b>0,9</b> (Bruch):</span><input type="text" class="math-input" id="s7_2_7" data-answer="9/10" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Über <b>1,1</b> (Bruch):</span><input type="text" class="math-input" id="s7_2_8" data-answer="11/10|1 1/10" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Unter <b>12/10</b> (Dezimal):</span><input type="text" class="math-input" id="s7_2_9" data-answer="1,2|1.2" placeholder="Dezimal..."></div></div>
+        </div>
+
+        <div class="sub-title">Aufgabe 3: Schreibe als Bruch mit dem Nenner 10, 100 oder 1000</div>
+        <div class="grid-3">
+            <div class="item-box"><div class="item-top"><span class="item-label">a) 0,7 =</span><input type="text" class="math-input" id="s7_3a" data-answer="7/10" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">b) 0,71 =</span><input type="text" class="math-input" id="s7_3b" data-answer="71/100" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">c) 1,39 =</span><input type="text" class="math-input" id="s7_3c" data-answer="139/100|1 39/100" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">d) -2,9 =</span><input type="text" class="math-input" id="s7_3d" data-answer="-29/10|-2 9/10" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">e) 14,02 =</span><input type="text" class="math-input" id="s7_3e" data-answer="1402/100|14 2/100" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">f) -41,2 =</span><input type="text" class="math-input" id="s7_3f" data-answer="-412/10|-41 2/10" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">g) 0,003 =</span><input type="text" class="math-input" id="s7_3g" data-answer="3/1000" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">h) 1,01 =</span><input type="text" class="math-input" id="s7_3h" data-answer="101/100|1 1/100" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">i) 4,567 =</span><input type="text" class="math-input" id="s7_3i" data-answer="4567/1000|4 567/1000" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">j) -0,33 =</span><input type="text" class="math-input" id="s7_3j" data-answer="-33/100" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">k) 1,011 =</span><input type="text" class="math-input" id="s7_3k" data-answer="1011/1000|1 11/1000" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">l) -21,039 =</span><input type="text" class="math-input" id="s7_3l" data-answer="-21039/1000|-21 39/1000" placeholder="Bruch..."></div></div>
+        </div>
+
+        <div class="sub-title">Aufgabe 4: Schreibe die Dezimalzahl ohne überflüssige Nullen</div>
+        <div class="grid-2">
+            <div class="item-box"><div class="item-top"><span class="item-label">a) 0,9010 =</span><input type="text" class="math-input" id="s7_4a" data-answer="0,901|0.901" placeholder="Zahl..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">b) 30,0300 =</span><input type="text" class="math-input" id="s7_4b" data-answer="30,03|30.03" placeholder="Zahl..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">c) 101,010 =</span><input type="text" class="math-input" id="s7_4c" data-answer="101,01|101.01" placeholder="Zahl..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">d) 0,400200 =</span><input type="text" class="math-input" id="s7_4d" data-answer="0,4002|0.4002" placeholder="Zahl..."></div></div>
+        </div>
+
+        <div class="sub-title">Aufgabe 5: Schreibe als Dezimalzahl (erweitere falls nötig auf 10, 100 oder 1000)</div>
+        <div class="grid-3">
+            <div class="item-box"><div class="item-top"><span class="item-label">a) <span class="frac"><span class="num">13</span><span class="den">10</span></span> =</span><input type="text" class="math-input" id="s7_5a" data-answer="1,3|1.3" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">b) -<span class="frac"><span class="num">17</span><span class="den">100</span></span> =</span><input type="text" class="math-input" id="s7_5b" data-answer="-0,17|-0.17" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">c) <span class="frac"><span class="num">314</span><span class="den">100</span></span> =</span><input type="text" class="math-input" id="s7_5c" data-answer="3,14|3.14" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">d) <span class="frac"><span class="num">7</span><span class="den">100</span></span> =</span><input type="text" class="math-input" id="s7_5d" data-answer="0,07|0.07" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">e) <span class="frac"><span class="num">81</span><span class="den">1000</span></span> =</span><input type="text" class="math-input" id="s7_5e" data-answer="0,081|0.081" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">f) <span class="frac"><span class="num">7</span><span class="den">20</span></span> =</span><input type="text" class="math-input" id="s7_5f" data-answer="0,35|0.35" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">g) -<span class="frac"><span class="num">7</span><span class="den">2</span></span> =</span><input type="text" class="math-input" id="s7_5g" data-answer="-3,5|-3.5" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">h) -<span class="frac"><span class="num">17</span><span class="den">25</span></span> =</span><input type="text" class="math-input" id="s7_5h" data-answer="-0,68|-0.68" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">i) -<span class="frac"><span class="num">2</span><span class="den">5</span></span> =</span><input type="text" class="math-input" id="s7_5i" data-answer="-0,4|-0.4" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">j) -<span class="frac"><span class="num">61</span><span class="den">500</span></span> =</span><input type="text" class="math-input" id="s7_5j" data-answer="-0,122|-0.122" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">k) <span class="frac"><span class="num">7</span><span class="den">8</span></span> =</span><input type="text" class="math-input" id="s7_5k" data-answer="0,875|0.875" placeholder="Dezimal..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">l) <span class="frac"><span class="num">3</span><span class="den">125</span></span> =</span><input type="text" class="math-input" id="s7_5l" data-answer="0,024|0.024" placeholder="Dezimal..."></div></div>
+        </div>
+
+        <div class="sub-title">Aufgabe 6 &amp; 7: Zahlengerade ablesen &amp; wertgleiche Karten zuordnen</div>
+        <p class="task-hint"><strong>Nr. 6a:</strong> Zahlengerade von -1 bis 1 in <strong>Fünfteln (Schrittweite 0,2 = 1/5)</strong> &bull; <strong>Nr. 6b:</strong> Zahlengerade in <strong>Vierteln (Schrittweite 0,25 = 1/4)</strong>. Gib die Zahl als Dezimalzahl oder Bruch ein:</p>
+        <div class="grid-3" style="margin-bottom: 14px;">
+            <div class="item-box"><div class="item-top"><span class="item-label">6a) Punkt <b>A</b> (-4/5):</span><input type="text" class="math-input" id="s7_6a_A" data-answer="-0,8|-0.8|-4/5|-8/10" placeholder="-0,8 / -4/5"></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">6a) Punkt <b>C</b> (-2/5):</span><input type="text" class="math-input" id="s7_6a_C" data-answer="-0,4|-0.4|-2/5|-4/10" placeholder="-0,4 / -2/5"></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">6a) Punkt <b>E</b> (+1/5):</span><input type="text" class="math-input" id="s7_6a_E" data-answer="0,2|0.2|1/5|2/10" placeholder="0,2 / 1/5"></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">6a) Punkt <b>I</b> (+6/5):</span><input type="text" class="math-input" id="s7_6a_I" data-answer="1,2|1.2|6/5|1 1/5|12/10" placeholder="1,2 / 6/5"></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">6b) Punkt <b>A</b> (-5/4):</span><input type="text" class="math-input" id="s7_6b_A" data-answer="-1,25|-1.25|-5/4|-1 1/4" placeholder="-1,25 / -5/4"></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">6b) Punkt <b>C</b> (-2/4):</span><input type="text" class="math-input" id="s7_6b_C" data-answer="-0,5|-0.5|-1/2|-2/4" placeholder="-0,5 / -1/2"></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">6b) Punkt <b>G</b> (+3/4):</span><input type="text" class="math-input" id="s7_6b_G" data-answer="0,75|0.75|3/4" placeholder="0,75 / 3/4"></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">6b) Punkt <b>I</b> (+6/4):</span><input type="text" class="math-input" id="s7_6b_I" data-answer="1,5|1.5|3/2|1 1/2|6/4" placeholder="1,5 / 3/2"></div></div>
+        </div>
+
+        <p class="task-hint"><strong>Nr. 7:</strong> Ordne jede Karte der richtigen Dezimalzahl zu (entweder <strong>0,75</strong> oder <strong>0,8</strong>):</p>
+        <div class="grid-3">
+            <div class="item-box"><div class="item-top"><span class="item-label">Karte <b>D</b> (<span class="frac"><span class="num">4</span><span class="den">5</span></span>):</span>
+                <select class="select-input" id="s7_7D" data-answer="0,8"><option value="">?</option><option value="0,75">Wert 0,75</option><option value="0,8">Wert 0,8</option></select>
+            </div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Karte <b>J</b> (<span class="frac"><span class="num">3</span><span class="den">4</span></span>):</span>
+                <select class="select-input" id="s7_7J" data-answer="0,75"><option value="">?</option><option value="0,75">Wert 0,75</option><option value="0,8">Wert 0,8</option></select>
+            </div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Karte <b>G</b> (<span class="frac"><span class="num">15</span><span class="den">20</span></span>):</span>
+                <select class="select-input" id="s7_7G" data-answer="0,75"><option value="">?</option><option value="0,75">Wert 0,75</option><option value="0,8">Wert 0,8</option></select>
+            </div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Karte <b>H</b> (<span class="frac"><span class="num">32</span><span class="den">40</span></span>):</span>
+                <select class="select-input" id="s7_7H" data-answer="0,8"><option value="">?</option><option value="0,75">Wert 0,75</option><option value="0,8">Wert 0,8</option></select>
+            </div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Karte <b>L</b> (<span class="frac"><span class="num">30</span><span class="den">40</span></span>):</span>
+                <select class="select-input" id="s7_7L" data-answer="0,75"><option value="">?</option><option value="0,75">Wert 0,75</option><option value="0,8">Wert 0,8</option></select>
+            </div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Karte <b>A</b> (<span class="frac"><span class="num">80</span><span class="den">100</span></span>):</span>
+                <select class="select-input" id="s7_7A" data-answer="0,8"><option value="">?</option><option value="0,75">Wert 0,75</option><option value="0,8">Wert 0,8</option></select>
+            </div></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ABSCHNITT 8: Dezimalzahlen vergleichen und ordnen
+         ===================================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Abschnitt 8: Dezimalzahlen vergleichen und ordnen</span>
+            <span class="badge">22 Punkte</span>
+        </div>
+
+        <div class="sub-title">Aufgabe 1: Sporttag 50-m-Laufzeiten ordnen (schnellste / kleinste Zeit zuerst)</div>
+        <p class="task-hint">Zeiten: Lea (8,84 s), Leyla (9,08 s), Leon (8,77 s), Carlo (9,16 s), Toni (8,39 s). Ordne von klein nach groß (&lt;):</p>
+        <div class="grid-3">
+            <div class="item-box"><div class="item-top"><span class="item-label">Platz 1 (schnellste Zeit):</span>
+                <select class="select-input" id="s8_1_1" data-answer="8,39"><option value="">?</option><option value="8,39">Toni (8,39 s)</option><option value="8,77">Leon (8,77 s)</option><option value="8,84">Lea (8,84 s)</option><option value="9,08">Leyla (9,08 s)</option><option value="9,16">Carlo (9,16 s)</option></select>
+            </div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Platz 2:</span>
+                <select class="select-input" id="s8_1_2" data-answer="8,77"><option value="">?</option><option value="8,39">Toni (8,39 s)</option><option value="8,77">Leon (8,77 s)</option><option value="8,84">Lea (8,84 s)</option><option value="9,08">Leyla (9,08 s)</option><option value="9,16">Carlo (9,16 s)</option></select>
+            </div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Platz 3:</span>
+                <select class="select-input" id="s8_1_3" data-answer="8,84"><option value="">?</option><option value="8,39">Toni (8,39 s)</option><option value="8,77">Leon (8,77 s)</option><option value="8,84">Lea (8,84 s)</option><option value="9,08">Leyla (9,08 s)</option><option value="9,16">Carlo (9,16 s)</option></select>
+            </div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Platz 4:</span>
+                <select class="select-input" id="s8_1_4" data-answer="9,08"><option value="">?</option><option value="8,39">Toni (8,39 s)</option><option value="8,77">Leon (8,77 s)</option><option value="8,84">Lea (8,84 s)</option><option value="9,08">Leyla (9,08 s)</option><option value="9,16">Carlo (9,16 s)</option></select>
+            </div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Platz 5 (längste Zeit):</span>
+                <select class="select-input" id="s8_1_5" data-answer="9,16"><option value="">?</option><option value="8,39">Toni (8,39 s)</option><option value="8,77">Leon (8,77 s)</option><option value="8,84">Lea (8,84 s)</option><option value="9,08">Leyla (9,08 s)</option><option value="9,16">Carlo (9,16 s)</option></select>
+            </div></div>
+        </div>
+
+        <div class="sub-title">Aufgabe 2 &amp; 14: Vergleichszeichen (&lt;, &gt;, =) einsetzen</div>
+        <div class="grid-3">
+            <div class="item-box"><div class="item-top"><span class="item-label">2a) 2,347 [ ? ] 2,35</span><select class="select-input" id="s8_2a" data-answer="<"><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">2b) 0,004 [ ? ] 0,03</span><select class="select-input" id="s8_2b" data-answer="<"><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">2c) -2,19 [ ? ] -2,2</span><select class="select-input" id="s8_2c" data-answer=">"><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">2d) -1,01 [ ? ] -1,010</span><select class="select-input" id="s8_2d" data-answer="="><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select></div></div>
+            
+            <div class="item-box"><div class="item-top"><span class="item-label">14a) 0,705 [ ? ] <span class="frac"><span class="num">3</span><span class="den">4</span></span></span><select class="select-input" id="s8_14a" data-answer="<"><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">14b) 1,56 [ ? ] 1 <span class="frac"><span class="num">3</span><span class="den">5</span></span></span><select class="select-input" id="s8_14b" data-answer="<"><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">14c) -<span class="frac"><span class="num">2</span><span class="den">100</span></span> [ ? ] -0,0200</span><select class="select-input" id="s8_14c" data-answer="="><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">14d) <span class="frac"><span class="num">117</span><span class="den">50</span></span> [ ? ] 1,28</span><select class="select-input" id="s8_14d" data-answer=">"><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">14e) 1 <span class="frac"><span class="num">1</span><span class="den">100</span></span> [ ? ] -1,01</span><select class="select-input" id="s8_14e" data-answer=">"><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">14f) 8 <span class="frac"><span class="num">1</span><span class="den">8</span></span> [ ? ] 8,18</span><select class="select-input" id="s8_14f" data-answer="<"><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">14g) -10 <span class="frac"><span class="num">2</span><span class="den">3</span></span> [ ? ] -10,234</span><select class="select-input" id="s8_14g" data-answer="<"><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">14h) -7,91 [ ? ] -7 <span class="frac"><span class="num">19</span><span class="den">20</span></span></span><select class="select-input" id="s8_14h" data-answer=">"><option value="">?</option><option value="<">&lt;</option><option value=">">&gt;</option><option value="=">=</option></select></div></div>
+        </div>
+
+        <div class="sub-title">Aufgabe 3 &amp; 17: Apfelbeutel-Preisschilder &amp; Mitte zweier Zahlen</div>
+        <p class="task-hint"><strong>Nr. 3:</strong> Je schwerer der Beutel, desto höher der Preis (Beutel: 0,845 kg; 0,925 kg; 0,95 kg; 1,1 kg; 1,22 kg; 1,315 kg &bull; Preise: 2,52 €; 2,76 €; 2,83 €; 3,28 €; 3,68 €; 3,93 €):</p>
+        <div class="grid-3" style="margin-bottom: 14px;">
+            <div class="item-box"><div class="item-top"><span class="item-label">Beutel <b>0,845 kg</b> (leichtester):</span><input type="text" class="math-input" id="s8_3_1" data-answer="2,52|2.52|2,52 €" placeholder="Preis €..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Beutel <b>1,1 kg</b> (viertschwerster):</span><input type="text" class="math-input" id="s8_3_2" data-answer="3,28|3.28|3,28 €" placeholder="Preis €..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">Beutel <b>1,315 kg</b> (schwerster):</span><input type="text" class="math-input" id="s8_3_3" data-answer="3,93|3.93|3,93 €" placeholder="Preis €..."></div></div>
+        </div>
+
+        <p class="task-hint"><strong>Nr. 17:</strong> Bestimme die Zahl, die genau in der Mitte zwischen den angegebenen Zahlen liegt:</p>
+        <div class="grid-3">
+            <div class="item-box"><div class="item-top"><span class="item-label">a) Mitte von <b>0,5</b> und <b>0,8</b>:</span><input type="text" class="math-input" id="s8_17a" data-answer="0,65|0.65" placeholder="Zahl..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">b) Mitte von <b>0,01</b> und <b>0,012</b>:</span><input type="text" class="math-input" id="s8_17b" data-answer="0,011|0.011" placeholder="Zahl..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">c) Mitte von <b>-0,41</b> und <b>-0,40</b>:</span><input type="text" class="math-input" id="s8_17c" data-answer="-0,405|-0.405" placeholder="Zahl..."></div></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ABSCHNITT 1: Brüche addieren und subtrahieren
+         ===================================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Abschnitt 1: Brüche addieren und subtrahieren</span>
+            <span class="badge">26 Punkte</span>
+        </div>
+
+        <div class="sub-title">Aufgabe 2 &amp; 4: Bilder &amp; Kuchenstücke berechnen (gekürzter Bruch)</div>
+        <div class="grid-2" style="margin-bottom: 14px;">
+            <div class="item-box"><div class="item-top"><span class="item-label">2a) Streifen: <span class="frac"><span class="num">3</span><span class="den">8</span></span> + <span class="frac"><span class="num">2</span><span class="den">8</span></span> =</span><input type="text" class="math-input" id="s1_2a" data-answer="5/8" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">2b) Streifen: <span class="frac"><span class="num">5</span><span class="den">9</span></span> - <span class="frac"><span class="num">2</span><span class="den">9</span></span> =</span><input type="text" class="math-input" id="s1_2b" data-answer="1/3|3/9" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">4a) Kuchenblech (<span class="frac"><span class="num">6</span><span class="den">12</span></span> + <span class="frac"><span class="num">5</span><span class="den">12</span></span>):</span><input type="text" class="math-input" id="s1_4a" data-answer="11/12" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">4b) Kuchenblech (<span class="frac"><span class="num">4</span><span class="den">8</span></span> + <span class="frac"><span class="num">6</span><span class="den">8</span></span>):</span><input type="text" class="math-input" id="s1_4b" data-answer="5/4|1 1/4|10/8" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">4c) Kuchenblech (<span class="frac"><span class="num">5</span><span class="den">16</span></span> + <span class="frac"><span class="num">7</span><span class="den">16</span></span>):</span><input type="text" class="math-input" id="s1_4c" data-answer="3/4|12/16" placeholder="Bruch..."></div></div>
+        </div>
+
+        <div class="sub-title">Aufgabe 3 &amp; 5: Gleichnamige und ungleichnamige Brüche berechnen</div>
+        <div class="grid-3" style="margin-bottom: 14px;">
+            <div class="item-box"><div class="item-top"><span class="item-label">3a) <span class="frac"><span class="num">1</span><span class="den">4</span></span> + <span class="frac"><span class="num">2</span><span class="den">4</span></span> =</span><input type="text" class="math-input" id="s1_3a" data-answer="3/4" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">3b) <span class="frac"><span class="num">5</span><span class="den">3</span></span> - <span class="frac"><span class="num">1</span><span class="den">3</span></span> =</span><input type="text" class="math-input" id="s1_3b" data-answer="4/3|1 1/3" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">3c) <span class="frac"><span class="num">4</span><span class="den">15</span></span> + <span class="frac"><span class="num">7</span><span class="den">15</span></span> =</span><input type="text" class="math-input" id="s1_3c" data-answer="11/15" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">3e) <span class="frac"><span class="num">15</span><span class="den">19</span></span> - <span class="frac"><span class="num">7</span><span class="den">19</span></span> =</span><input type="text" class="math-input" id="s1_3e" data-answer="8/19" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">5a) <span class="frac"><span class="num">1</span><span class="den">2</span></span> + <span class="frac"><span class="num">3</span><span class="den">4</span></span> =</span><input type="text" class="math-input" id="s1_5a" data-answer="5/4|1 1/4" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">5b) <span class="frac"><span class="num">5</span><span class="den">3</span></span> + <span class="frac"><span class="num">5</span><span class="den">6</span></span> =</span><input type="text" class="math-input" id="s1_5b" data-answer="5/2|2 1/2|15/6" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">5c) <span class="frac"><span class="num">9</span><span class="den">8</span></span> - <span class="frac"><span class="num">1</span><span class="den">24</span></span> =</span><input type="text" class="math-input" id="s1_5c" data-answer="13/12|1 1/12|26/24" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">5d) <span class="frac"><span class="num">14</span><span class="den">45</span></span> - <span class="frac"><span class="num">2</span><span class="den">9</span></span> =</span><input type="text" class="math-input" id="s1_5d" data-answer="4/45" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">5f) <span class="frac"><span class="num">9</span><span class="den">10</span></span> + <span class="frac"><span class="num">7</span><span class="den">30</span></span> =</span><input type="text" class="math-input" id="s1_5f" data-answer="17/15|1 2/15|34/30" placeholder="Bruch..."></div></div>
+        </div>
+
+        <div class="sub-title">Aufgabe 8, 12 &amp; 13: Textaufgaben, Hauptnenner &amp; Lücken füllen</div>
+        <div class="grid-3">
+            <div class="item-box"><div class="item-top"><span class="item-label">8a) Addiere <span class="frac"><span class="num">2</span><span class="den">3</span></span> und <span class="frac"><span class="num">1</span><span class="den">5</span></span>:</span><input type="text" class="math-input" id="s1_8a" data-answer="13/15" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">8b) Subtrahiere <span class="frac"><span class="num">2</span><span class="den">5</span></span> von <span class="frac"><span class="num">5</span><span class="den">4</span></span>:</span><input type="text" class="math-input" id="s1_8b" data-answer="17/20" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">8e) Fehlt von <span class="frac"><span class="num">1</span><span class="den">3</span></span> zu <span class="frac"><span class="num">7</span><span class="den">12</span></span>:</span><input type="text" class="math-input" id="s1_8e" data-answer="1/4|3/12" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">8f) 5 ist größer als <span class="frac"><span class="num">8</span><span class="den">3</span></span> um:</span><input type="text" class="math-input" id="s1_8f" data-answer="7/3|2 1/3" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">12a) <span class="frac"><span class="num">1</span><span class="den">8</span></span> + <span class="frac"><span class="num">1</span><span class="den">12</span></span> =</span><input type="text" class="math-input" id="s1_12a" data-answer="5/24" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">12g) <span class="frac"><span class="num">9</span><span class="den">20</span></span> - <span class="frac"><span class="num">4</span><span class="den">15</span></span> =</span><input type="text" class="math-input" id="s1_12g" data-answer="11/60" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">13a) <span class="frac"><span class="num">3</span><span class="den">13</span></span> + [ ? ] = <span class="frac"><span class="num">10</span><span class="den">13</span></span>:</span><input type="text" class="math-input" id="s1_13a" data-answer="7/13" placeholder="?"></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">13b) <span class="frac"><span class="num">12</span><span class="den">11</span></span> - [ ? ] = <span class="frac"><span class="num">5</span><span class="den">11</span></span>:</span><input type="text" class="math-input" id="s1_13b" data-answer="7/11" placeholder="?"></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">13c) [ ? ] + <span class="frac"><span class="num">2</span><span class="den">5</span></span> = <span class="frac"><span class="num">11</span><span class="den">10</span></span>:</span><input type="text" class="math-input" id="s1_13c" data-answer="7/10" placeholder="?"></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">13d) <span class="frac"><span class="num">7</span><span class="den">4</span></span> + [ ? ] = <span class="frac"><span class="num">25</span><span class="den">12</span></span>:</span><input type="text" class="math-input" id="s1_13d" data-answer="1/3|4/12" placeholder="?"></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">13e) <span class="frac"><span class="num">4</span><span class="den">5</span></span> - [ ? ] = <span class="frac"><span class="num">7</span><span class="den">20</span></span>:</span><input type="text" class="math-input" id="s1_13e" data-answer="9/20" placeholder="?"></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">13f) [ ? ] - <span class="frac"><span class="num">1</span><span class="den">4</span></span> = <span class="frac"><span class="num">1</span><span class="den">6</span></span>:</span><input type="text" class="math-input" id="s1_13f" data-answer="5/12" placeholder="?"></div></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ZUSATZSEITE: Negative Brüche, Zahlenfloh & Aussagen beurteilen
+         ===================================================================== -->
+    <div class="section-card">
+        <div class="section-header">
+            <span class="section-title">Abschnitt 9: Negative Brüche, Zahlenfloh Flopp &amp; Aussagen prüfen</span>
+            <span class="badge">15 Punkte</span>
+        </div>
+
+        <div class="sub-title">Aufgabe 21: Aussagen der beiden Jungen beurteilen</div>
+        <div class="mc-block">
+            <p class="mc-question">Junge 1 sagt: <em>„Wenn ich zwei Brüche addiere, nehme ich als gemeinsamen Nenner immer das Produkt der beiden Nenner.“</em> Junge 2 sagt: <em>„Da bekommst du aber manchmal riesige Zahlen. Es geht geschickter.“</em> Welches Beispiel beweist, dass Junge 2 recht hat?</p>
+            <div class="mc-grid">
+                <label class="touch-btn">
+                    <input type="radio" name="z21" value="a" data-correct="true">
+                    <div class="box">Bei 1/12 + 1/18 ist das Produkt 12 &middot; 18 = 216 (riesig!), das kleinste gemeinsame Vielfache (kgV) ist aber nur 36.</div>
+                </label>
+                <label class="touch-btn">
+                    <input type="radio" name="z21" value="b">
+                    <div class="box">Man darf Nenner beim Addieren niemals miteinander multiplizieren, weil sonst das Ergebnis falsch wird.</div>
+                </label>
+            </div>
+        </div>
+
+        <div class="sub-title">Aufgabe 3: Flopp, der Zahlenfloh, springt immer gleich weit</div>
+        <div class="grid-2" style="margin-bottom: 14px;">
+            <div class="item-box"><div class="item-top"><span class="item-label">3a) Start bei -<span class="frac"><span class="num">7</span><span class="den">3</span></span>, Sprung +<span class="frac"><span class="num">2</span><span class="den">3</span></span> &rarr; 1. Landeplatz:</span><input type="text" class="math-input" id="z3_a1" data-answer="-5/3|-1 2/3" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">3a) Weiterer Sprung +<span class="frac"><span class="num">2</span><span class="den">3</span></span> &rarr; 2. Landeplatz:</span><input type="text" class="math-input" id="z3_a2" data-answer="-1|-3/3" placeholder="Zahl..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">3b) Start bei <span class="frac"><span class="num">7</span><span class="den">4</span></span>, Sprung -<span class="frac"><span class="num">3</span><span class="den">4</span></span> &rarr; 1. Landeplatz:</span><input type="text" class="math-input" id="z3_b1" data-answer="1|4/4" placeholder="Zahl..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">3b) Weiterer Sprung -<span class="frac"><span class="num">3</span><span class="den">4</span></span> &rarr; 2. Landeplatz:</span><input type="text" class="math-input" id="z3_b2" data-answer="1/4" placeholder="Bruch..."></div></div>
+        </div>
+
+        <div class="sub-title">Aufgabe 4, 5, 6 &amp; 12: Rechnen mit negativen Brüchen &amp; Klammern</div>
+        <div class="grid-3">
+            <div class="item-box"><div class="item-top"><span class="item-label">4a) -<span class="frac"><span class="num">1</span><span class="den">2</span></span> + <span class="frac"><span class="num">3</span><span class="den">4</span></span> =</span><input type="text" class="math-input" id="z4a" data-answer="1/4" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">4b) <span class="frac"><span class="num">7</span><span class="den">2</span></span> - <span class="frac"><span class="num">11</span><span class="den">3</span></span> =</span><input type="text" class="math-input" id="z4b" data-answer="-1/6" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">4e) -<span class="frac"><span class="num">9</span><span class="den">4</span></span> + 2 =</span><input type="text" class="math-input" id="z4e" data-answer="-1/4" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">4g) -3 - <span class="frac"><span class="num">4</span><span class="den">5</span></span> =</span><input type="text" class="math-input" id="z4g" data-answer="-19/5|-3 4/5" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">6a) -<span class="frac"><span class="num">11</span><span class="den">15</span></span> - (-<span class="frac"><span class="num">7</span><span class="den">5</span></span>) =</span><input type="text" class="math-input" id="z6a" data-answer="2/3|10/15" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">6b) -<span class="frac"><span class="num">1</span><span class="den">3</span></span> - (-<span class="frac"><span class="num">1</span><span class="den">4</span></span>) =</span><input type="text" class="math-input" id="z6b" data-answer="-1/12" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">6d) 3 + (-<span class="frac"><span class="num">17</span><span class="den">7</span></span>) =</span><input type="text" class="math-input" id="z6d" data-answer="4/7" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">12a) Addiere <span class="frac"><span class="num">3</span><span class="den">5</span></span> und -<span class="frac"><span class="num">11</span><span class="den">15</span></span>:</span><input type="text" class="math-input" id="z12a" data-answer="-2/15" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">12b) Subtrahiere <span class="frac"><span class="num">2</span><span class="den">3</span></span> von <span class="frac"><span class="num">1</span><span class="den">4</span></span>:</span><input type="text" class="math-input" id="z12b" data-answer="-5/12" placeholder="Bruch..."></div></div>
+            <div class="item-box"><div class="item-top"><span class="item-label">12e) Zu -<span class="frac"><span class="num">5</span><span class="den">8</span></span> addieren für <span class="frac"><span class="num">1</span><span class="den">24</span></span>:</span><input type="text" class="math-input" id="z12e" data-answer="2/3|16/24" placeholder="Bruch..."></div></div>
+        </div>
+
+        <div class="free-block">
+            <label for="z5_note"><strong>Aufgabe 5 (Zuordnung wertgleicher Terme):</strong> Welche der Kärtchen <strong>A</strong> ($-rac{2}{3}+rac{1}{5}$), <strong>B</strong> ($-rac{2}{3}-rac{1}{5}$), <strong>C</strong> ($-rac{2}{3}+(-rac{1}{5})$), <strong>D</strong> ($-rac{2}{3}-(-rac{1}{5})$), <strong>E</strong> ($rac{1}{5}+(-rac{2}{3})$), <strong>F</strong> ($-rac{1}{5}-(+rac{2}{3})$), <strong>G</strong> ($-rac{2}{3}+(+rac{1}{5})$) gehören zusammen? Notiere die Gruppen oder prüfe direkt mit der Musterlösung:</label>
+            <textarea id="z5_note" placeholder="Notiere hier deine Zuordnung (z.B. Gruppe 1 = ..., Gruppe 2 = ...)"></textarea>
+            <div class="model-answer" id="ans_z5">
+                <strong>Musterlösung Aufgabe 5:</strong><br>
+                &bull; <strong>Ergebnis $-rac{7}{15}$:</strong> Kärtchen <strong>A</strong> ($-rac{2}{3}+rac{1}{5}$), <strong>D</strong> ($-rac{2}{3}-(-rac{1}{5})$), <strong>E</strong> ($rac{1}{5}+(-rac{2}{3})$) und <strong>G</strong> ($-rac{2}{3}+(+rac{1}{5})$) gehören zusammen.<br>
+                &bull; <strong>Ergebnis $-rac{13}{15}$:</strong> Kärtchen <strong>B</strong> ($-rac{2}{3}-rac{1}{5}$), <strong>C</strong> ($-rac{2}{3}+(-rac{1}{5})$) und <strong>F</strong> ($-rac{1}{5}-(+rac{2}{3})$) gehören zusammen.
+            </div>
+        </div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="btn-panel">
+        <button class="btn btn-submit" onclick="evaluateFullMathTest()">Test auswerten &amp; Lösungen zeigen</button>
+        <button class="btn btn-reset" onclick="resetFullMathTest()">Zurücksetzen</button>
+    </div>
+</div>
+
+<script>
+    function cleanVal(str) {
+        return (str || '')
+            .trim()
+            .toLowerCase()
+            .replace(/€|s/g, '')
+            .replace(/\s+/g, ' ')
+            .replace(/\+/g, '');
+    }
+
+    function evaluateFullMathTest() {
+        let score = 0;
+        let total = 0;
+
+        document.querySelectorAll('.feedback-hint').forEach(e => e.remove());
+
+        // 1. Evaluate all text inputs and select dropdowns with data-answer
+        const fields = document.querySelectorAll('.math-input, .select-input');
+        fields.forEach(field => {
+            const rawAllowed = field.getAttribute('data-answer');
+            if (!rawAllowed) return;
+            total++;
+
+            const allowed = rawAllowed.split('|').map(ans => cleanVal(ans));
+            const userVal = cleanVal(field.value);
+
+            field.classList.remove('is-correct', 'is-wrong');
+
+            if (userVal.length > 0 && allowed.includes(userVal)) {
+                score++;
+                field.classList.add('is-correct');
+            } else {
+                field.classList.add('is-wrong');
+                const fb = document.createElement('div');
+                fb.className = 'feedback-hint';
+                fb.innerText = 'Richtig: ' + rawAllowed.split('|')[0];
+                field.closest('.item-box').appendChild(fb);
+            }
+        });
+
+        // 2. Evaluate radio groups
+        const radioGroups = ['z21'];
+        radioGroups.forEach(grp => {
+            total++;
+            const allRadios = document.querySelectorAll(`input[name="${grp}"]`);
+            const checked = document.querySelector(`input[name="${grp}"]:checked`);
+
+            allRadios.forEach(r => r.nextElementSibling.classList.remove('is-correct', 'is-wrong'));
+
+            if (checked) {
+                if (checked.getAttribute('data-correct') === 'true') {
+                    score++;
+                    checked.nextElementSibling.classList.add('is-correct');
+                } else {
+                    checked.nextElementSibling.classList.add('is-wrong');
+                    allRadios.forEach(r => {
+                        if (r.getAttribute('data-correct') === 'true') {
+                            r.nextElementSibling.classList.add('is-correct');
+                        }
+                    });
+                }
+            } else {
+                allRadios.forEach(r => {
+                    if (r.getAttribute('data-correct') === 'true') {
+                        r.nextElementSibling.classList.add('is-correct');
+                    }
+                });
+            }
+        });
+
+        // 3. Reveal model answer boxes
+        document.querySelectorAll('.model-answer').forEach(box => {
+            box.style.display = 'block';
+        });
+
+        // 4. Update Scoreboard
+        const board = document.getElementById('scoreboard');
+        const scoreText = document.getElementById('score-text');
+        const scoreMsg = document.getElementById('score-msg');
+        const pct = Math.round((score / total) * 100);
+
+        board.style.display = 'block';
+
+        if (pct >= 85) {
+            board.style.backgroundColor = 'var(--success-bg)';
+            board.style.color = '#14532d';
+            board.style.border = '2px solid #86efac';
+            scoreText.innerText = `Hervorragende Leistung! ${score} / ${total} Punkte (${pct}%)`;
+            scoreMsg.innerText = 'Ausgezeichnet! Du beherrschst Verhältnisse, Dezimalzahlen und das Rechnen mit positiven und negativen Brüchen sehr sicher!';
+        } else if (pct >= 55) {
+            board.style.backgroundColor = 'var(--warn-bg)';
+            board.style.color = 'var(--warn-text)';
+            board.style.border = '2px solid #fde047';
+            scoreText.innerText = `Gute Leistung! ${score} / ${total} Punkte (${pct}%)`;
+            scoreMsg.innerText = 'Gute Arbeit! Überprüfe die rot markierten Felder, vor allem beim Erweitern auf Zehnerbrüche, Hauptnenner und negativen Vorzeichen.';
+        } else {
+            board.style.backgroundColor = 'var(--danger-bg)';
+            board.style.color = '#7f1d1d';
+            board.style.border = '2px solid #fca5a5';
+            scoreText.innerText = `Noch Übungsbedarf: ${score} / ${total} Punkte (${pct}%)`;
+            scoreMsg.innerText = 'Nutze die eingeblendeten Lösungen zur Kontrolle, übe Abschnitt für Abschnitt und starte danach einen neuen Durchgang!';
+        }
+
+        board.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function resetFullMathTest() {
+        document.querySelectorAll('.math-input').forEach(i => {
+            i.value = '';
+            i.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('.select-input').forEach(s => {
+            s.value = '';
+            s.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.checked = false;
+            r.nextElementSibling.classList.remove('is-correct', 'is-wrong');
+        });
+        document.querySelectorAll('textarea').forEach(t => {
+            t.value = '';
+        });
+        document.querySelectorAll('.model-answer').forEach(box => {
+            box.style.display = 'none';
+        });
+        document.querySelectorAll('.feedback-hint').forEach(e => e.remove());
+        document.getElementById('scoreboard').style.display = 'none';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
